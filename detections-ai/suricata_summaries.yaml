@@ -556370,10 +556370,10 @@
   Created-Date: '2026_11_18'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: ad82b9986315accae0ac70cbdc50c277
+  Rule-Body-Hash: bc6840b3c9045f68c0bdb1cd6e0e8b6b
   Ruleset: ETOPEN
-  Summary: This rule detects a check-in activity from a client infected with SocketflowRAT, a type of Remote Access Trojan (RAT) designed to give attackers control over compromised systems. This detection occurs over an established TCP connection from an internal network to an external network. The rule specifically looks for a JSON structure and an authorization pattern within the initial bytes of communication that are characteristic of SocketflowRAT command and control (C&C) traffic.
-  Updated-Date: '2026_11_18'
+  Summary: This rule detects network traffic associated with a check-in from a client infected with SocketflowRAT, a remote access trojan (RAT). The detection focuses on established TCP connections from an internal network to an external one, specifically looking for unique JSON structures commonly used by the malware for authentication communication. The rule targets endpoints running various versions of Windows and seeks to identify command-and-control (CnC) traffic patterns without encryption (plaintext).
+  Updated-Date: '2026_11_30'
 '2072763':
   Created-Date: '2026_11_18'
   Custom-Edited: false
@@ -556482,10 +556482,10 @@
   Created-Date: '2026_11_18'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 9658344365ec7fcf4b980547916032d5
+  Rule-Body-Hash: 0a016b1367d3a9b300d102366a248f24
   Ruleset: ETOPEN
-  Summary: This rule detects DNS queries to the domain "k68k.xyz," which is associated with the OPTIMJACK exploit kit. This exploit kit is known for delivering malware by exploiting vulnerabilities to compromise client endpoints. The rule triggers when a DNS query ends with the specified domain, highlighting potential malware activity linked to this threat.
-  Updated-Date: '2026_11_18'
+  Summary: This rule detects a DNS query to the domain "k68k.xyz," which is associated with the OPTIMJACK malware family. This domain is recognized as part of an exploit kit, indicating a high likelihood of malicious activity targeting client endpoints. The presence of such a query suggests potential exploitation or infection attempts involving this specific malware variant.
+  Updated-Date: '2026_11_30'
 '2072777':
   Created-Date: '2026_11_18'
   Custom-Edited: false
@@ -557226,10 +557226,10 @@
   Created-Date: '2026_11_26'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 568073f0a139cfbb2729fc93ff09d759
+  Rule-Body-Hash: 8e43ed83ce31f14e845ed4281f429fc6
   Ruleset: ETOPEN
-  Summary: This rule detects DNS queries for the domain "rebound.digasfertilizerth.com," which is associated with command-and-control activities of the TA569 group and the Gholoader malware. Gholoader is a type of malware loader part of the SocGholish malware family, commonly used to deliver additional malicious payloads onto a compromised client endpoint. The rule targets DNS traffic originating from the home network and serves to identify potentially infected endpoints that are attempting to communicate with a known malicious domain.
-  Updated-Date: '2026_11_26'
+  Summary: This rule detects DNS queries for the command and control (CnC) domain "rebound.digasfertilizerth.com," associated with the TA569 threat group and Gholoader malware activity. It triggers when a domain lookup of this specific domain is observed, indicating possible malicious activity linked to the SocGholish malware family, which is known to compromise websites and distribute exploitation kits. The rule aims to protect client endpoints by identifying and alerting on potential Trojan activity through compromised web traffic.
+  Updated-Date: '2026_11_30'
 '2072870':
   Created-Date: '2026_11_26'
   Custom-Edited: false
@@ -557278,6 +557278,22 @@
   Ruleset: ETOPEN
   Summary: This rule detects TLS traffic where the Server Name Indication (SNI) matches "openport.pw", which is associated with the Win32/Lumma Stealer malware. The detection specifically looks for an established connection from internal hosts to any server, identifying communication potentially indicative of command and control activities related to this malware using the specified domain.
   Updated-Date: '2026_11_27'
+'2072876':
+  Created-Date: '2026_11_30'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 7999df8c0f1ba569c779b0d2c722302b
+  Ruleset: ETOPEN
+  Summary: This rule detects a DNS query related to the Lumma Stealer malware, specifically when a client within the monitored network attempts to resolve the command-and-control domain "bottlewattoh.fun". Lumma Stealer is a type of malware designed to steal sensitive information from infected systems. The detection is part of a strategy to identify potential threats by monitoring DNS communications for known malicious domains associated with command-and-control activities.
+  Updated-Date: '2026_11_30'
+'2072877':
+  Created-Date: '2026_11_30'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: faac7fe5dfeda169ca0a45825c5db523
+  Ruleset: ETOPEN
+  Summary: This rule detects traffic initiated from within a monitored network to any external network that involves a TLS connection where the Server Name Indication (SNI) matches the domain "bottlewattoh.fun". This domain is associated with the Lumma Stealer malware, a type of software designed to steal sensitive information from infected systems. The rule triggers when this domain is observed in the TLS handshake, indicating potential command and control activity, which aligns with known tactics and techniques used by this malware family for such communication.
+  Updated-Date: '2026_11_30'
 '2100110':
   Created-Date: '2024_08_07'
   Custom-Edited: false
