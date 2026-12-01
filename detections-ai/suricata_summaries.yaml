@@ -191778,10 +191778,10 @@
   Created-Date: '2024_08_07'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 6571fa07c4056b6c0af238085cf2518f
+  Rule-Body-Hash: 67ee32637e448925eb7a8f591be160a3
   Ruleset: ETOPEN
-  Summary: This rule detects potential exploitation attempts aimed at the ZyXEL P660HN-T v1 router, specifically targeting a known remote code execution vulnerability identified as CVE-2017-18368. It triggers on HTTP POST requests directed to the "viewlog.asp" URI, and it looks for specific malicious patterns in the request body, such as shell metacharacters that might indicate an attempt to execute remote commands on the device. The rule leverages pattern matching to identify potential exploit attempts that could lead to unauthorized access or control over the affected networking equipment.
-  Updated-Date: '2026_11_04'
+  Summary: This rule detects an attempted remote code execution vulnerability in ZyXEL P660HN-T v1 routers, identified as CVE-2017-18368. The detection looks for HTTP POST requests sent to the `/viewlog.asp` URI on a server, containing a suspicious `remote_host=` parameter in the HTTP request body. The parameter is scrutinized for potentially malicious patterns such as shell metacharacters or encoded representations, which are indicative of injection attacks or command execution attempts. The exploit targets network equipment and poses a security risk by allowing unauthorized administrative access or actions on the device.
+  Updated-Date: '2026_12_01'
 '2027093':
   Created-Date: '2024_08_07'
   Custom-Edited: false
@@ -425218,10 +425218,10 @@
   Created-Date: '2024_10_01'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 7c88398edb0d38e4ccfc41b6937cfd5d
+  Rule-Body-Hash: 424d4d3fc6dba16345076c5301e8fff6
   Ruleset: ETOPEN
-  Summary: This rule detects an attempt to exploit a remote code execution vulnerability, identified by CVE-2024-45519, in Zimbra through SMTP traffic. The attack targets SMTP servers by looking for specific patterns in the RCPT TO command that are indicative of an attempt to inject or manipulate data to execute unauthorized commands or access data. The vulnerability could potentially allow an attacker to gain initial access to the affected system by exploiting a public-facing application.
-  Updated-Date: '2026_11_02'
+  Summary: This rule detects an attempt to exploit a remote code execution vulnerability in the Zimbra collaboration software suite, specifically through inbound SMTP traffic into an SMTP server or the home network. The rule monitors for specific patterns within the recipient address command that may indicate an exploit targeting CVE-2024-45519. This involves an irregular sequence of characters following the "RCPT TO:" command, which is indicative of a potential attack. Such exploitation attempts could lead to unauthorized administrative actions, compromising security by allowing arbitrary code execution on the target server. The detection is part of a broader strategy to prevent initial access through public-facing applications.
+  Updated-Date: '2026_12_01'
 '2056357':
   Created-Date: '2024_10_01'
   Custom-Edited: false
@@ -530274,10 +530274,10 @@
   Created-Date: '2026_06_02'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 48773166b4b8b1b9ad7d213307af31be
+  Rule-Body-Hash: 21caa8ff229cb9f9c9a875c209fb0e2e
   Ruleset: ETOPEN
-  Summary: This rule detects a DNS query for the domain "careertrixauvex.ink," which is associated with phishing activity, specifically social engineering attacks. The rule targets attempts to use this domain as part of an initial access tactic in cyberattacks, such as phishing campaigns. It is designed to alert when such a domain appears in DNS lookups, indicating potential malicious activity aimed at client endpoints running various Windows operating systems. The detection utilizes a case-insensitive search for the specified domain name in DNS queries to identify potential threats with significant confidence.
-  Updated-Date: '2026_06_02'
+  Summary: This rule detects DNS queries related to a potential phishing attack involving the domain "careertrixauvex.ink". The rule is configured to monitor DNS traffic from a protected network to any destination, specifically looking for queries that include the specified domain. This activity is associated with social engineering techniques and is likely intended to gain initial access to a client endpoint, possibly for malicious purposes. The detection leverages known methods of phishing to identify suspicious DNS lookup behavior, potentially indicative of an attempt to deceive users into visiting a malicious site hosted on that domain.
+  Updated-Date: '2026_12_01'
 '2069494':
   Created-Date: '2026_06_02'
   Custom-Edited: false
@@ -551242,10 +551242,10 @@
   Created-Date: '2026_09_22'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 229521836edc8fa84d9c7735a3dc2ea7
+  Rule-Body-Hash: 20d99deb4e17fa8f02bf64976debb5a4
   Ruleset: ETOPEN
-  Summary: This rule detects an attempted command injection attack exploiting a vulnerability in the Netcore network_tools. The attack targets the x parameter in HTTP GET requests, specifically in the URI path /cgi-bin/network_tools. The rule looks for the presence of potentially malicious characters, such as semicolons or symbols used for shell command injection, indicating an attempt to execute unauthorized commands on vulnerable networking equipment. The identified vulnerability is documented under CVE-2026-94097, which pertains to a security flaw in the Netcore NBR200V2 device. This rule helps to detect potential initial access attempts through public-facing applications by analyzing traffic directed to the server within an established flow.
-  Updated-Date: '2026_09_22'
+  Summary: This rule detects an attempted command injection vulnerability, identified as CVE-2026-94097, targeting Netcore network tools through the misuse of the "x" parameter. The attack is executed via an HTTP GET request sent to the "/cgi-bin/network_tools" URI. The rule monitors for malicious characters within this parameter that are typically used to inject commands, such as semicolons, line feeds, backticks, pipes, and dollar signs, which are encoded in various formats. This exploitation attempt is directed at network equipment using the Netcore product and is recognized as a potential initial access attempt in cyber intrusion activities.
+  Updated-Date: '2026_12_01'
 '2072122':
   Created-Date: '2026_09_22'
   Custom-Edited: false
@@ -556546,10 +556546,10 @@
   Created-Date: '2026_11_18'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 526cbe605d381cbbbeb8a63796c6b04b
+  Rule-Body-Hash: 09a88ab790b8c97619901db74c903832
   Ruleset: ETOPEN
-  Summary: This rule detects DNS queries from a monitored network to the domain "moubpagedocs.cc," which is associated with the OPTIMJACK exploit kit. The OPTIMJACK exploit kit is a type of malware used to compromise clients by leveraging vulnerabilities. The detection is triggered by any queries ending with the specified domain, indicating potential communication with malicious infrastructure. This is a serious security concern as it indicates possible infection or attempted exploitation involving the OPTIMJACK malware family.
-  Updated-Date: '2026_11_18'
+  Summary: This rule detects DNS queries for the domain "moubpagedocs.cc", which are associated with the OPTIMJACK malware. This malware is linked to exploit kits, which are tools that cybercriminals use to exploit vulnerabilities on client endpoints, often leading to unauthorized control or data theft. The detection is based on identifying DNS query patterns that match this specific domain, indicating a possible attempt to propagate or execute the associated malware.
+  Updated-Date: '2026_12_01'
 '2072785':
   Created-Date: '2026_11_18'
   Custom-Edited: false
@@ -556634,10 +556634,10 @@
   Created-Date: '2026_11_18'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: a9fc7518eba85530d06c32f1d29a82bd
+  Rule-Body-Hash: cd1af234f4f8464bc503d2548c7984e3
   Ruleset: ETOPEN
-  Summary: This rule detects the presence of the OPTIMJACK exploit kit by observing a specific domain pattern in the Server Name Indicator (SNI) field of TLS traffic. It targets traffic from internal to external networks and specifically looks for the ".webshell.lol" domain pattern, which is associated with malicious activity. The existence of this domain in the TLS handshake indicates a potential exploitation attempt using the OPTIMJACK malware, known to leverage webshells for malicious purposes.
-  Updated-Date: '2026_11_18'
+  Summary: This rule detects the presence of the OPTIMJACK exploit kit by identifying domains with the ".webshell.lol" suffix within the TLS Server Name Indication (SNI) field of established connections from internal to external networks. The OPTIMJACK exploit kit is associated with malicious activities involving webshell components that disguise themselves using domain patterns commonly seen in certain malware attacks. The rule triggers an alert when such patterns are observed, indicating potential exploitation attempts targeting client endpoints.
+  Updated-Date: '2026_12_01'
 '2072796':
   Created-Date: '2026_11_18'
   Custom-Edited: false
@@ -557242,10 +557242,10 @@
   Created-Date: '2026_11_26'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: db1939f178872b4ee7bebecd407f4850
+  Rule-Body-Hash: a5bad18ca796b304be6e172326367a16
   Ruleset: ETOPEN
-  Summary: This rule detects network connections using the TLS protocol where the Server Name Indication (SNI) field in the TLS handshake matches the domain "pics.huidetrading.com." This domain is associated with the command and control (CnC) activity of the TA569 malware group, specifically tied to the Gholoader malware family, which is part of the SocGholish exploit kit. The rule is designed to identify attempts by compromised web browsers on client endpoints to connect to external malicious servers as part of potential trojan activity.
-  Updated-Date: '2026_11_26'
+  Summary: This rule detects attempts to connect to a command-and-control (C2) server associated with the TA569 group by monitoring for the presence of the specific domain "pics.huidetrading.com" within the Server Name Indication (SNI) field of TLS traffic. It relates to the Gholoader malware, which is known to deliver various payloads to compromised systems. The rule triggers when there is an established connection from an internal network to an external network using this particular domain in the SNI, indicating possible trojan activity linked to the SocGholish malware family.
+  Updated-Date: '2026_12_01'
 '2072872':
   Created-Date: '2026_11_26'
   Custom-Edited: false
@@ -557258,10 +557258,10 @@
   Created-Date: '2026_11_26'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 0b8e7e3dd925269c8fb55ad8e7a5fc7b
+  Rule-Body-Hash: 73a34d3f2eefe6f876ba4772c9ba4d7c
   Ruleset: ETOPEN
-  Summary: This rule detects communication with a command and control (CnC) domain associated with the TA569 threat actor group, specifically the Gholoader malware, within the Server Name Indication (SNI) field of a TLS handshake. The rule inspects traffic from internal networks to external networks, flagging connections to the domain "us-beacon.globaltrading-fr.com" as indicative of SocGholish malware activity, which often involves compromised websites used to deliver malicious payloads to client endpoints.
-  Updated-Date: '2026_11_26'
+  Summary: This rule detects potential communication with a command and control (C2) server associated with the Gholoader malware over TLS. Specifically, it monitors outbound TLS connections for the presence of the suspicious domain "us-beacon.globaltrading-fr.com" in the Server Name Indication (SNI) field of a TLS handshake. Gholoader is a malware loader that is used to deploy additional malicious payloads on infected systems. This detection is part of the broader effort to identify and mitigate threats from the SocGholish malware campaign, which often uses compromised websites to execute its attacks. The rule aims to protect client endpoints by identifying these unauthorized connections to known malicious infrastructure.
+  Updated-Date: '2026_12_01'
 '2072874':
   Created-Date: '2026_11_27'
   Custom-Edited: false
@@ -557294,6 +557294,22 @@
   Ruleset: ETOPEN
   Summary: This rule detects traffic initiated from within a monitored network to any external network that involves a TLS connection where the Server Name Indication (SNI) matches the domain "bottlewattoh.fun". This domain is associated with the Lumma Stealer malware, a type of software designed to steal sensitive information from infected systems. The rule triggers when this domain is observed in the TLS handshake, indicating potential command and control activity, which aligns with known tactics and techniques used by this malware family for such communication.
   Updated-Date: '2026_11_30'
+'2072878':
+  Created-Date: '2026_12_01'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 7f314d33e9d35712b8a1773ef8ec5da1
+  Ruleset: ETOPEN
+  Summary: This rule detects DNS queries for the domain "kinesis.korakanokorganic.com," which is associated with the command and control (C2) activity of the Gholoader malware. Gholoader, identified as part of the SocGholish malware family, is typically used to deliver malicious payloads and is known to target client endpoints. The detection of such domains in DNS lookups can indicate possible Trojan activity, exploitation kit usage, and suggest involvement with TA569, a threat actor utilizing compromised websites to distribute malware.
+  Updated-Date: '2026_12_01'
+'2072879':
+  Created-Date: '2026_12_01'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 75fa988b8706133e94959e16780665ed
+  Ruleset: ETOPEN
+  Summary: This rule detects the use of a specific Command and Control (CnC) domain, "kinesis.korakanokorganic.com," in the Server Name Indication (SNI) field of TLS traffic. The domain is associated with the malware loader known as Gholoader, which is linked to the TA569 threat group. The detection is important for identifying potential malware activity involving the SocGholish malware family, which often utilizes compromised websites as part of its distribution and exploitation strategies.
+  Updated-Date: '2026_12_01'
 '2100110':
   Created-Date: '2024_08_07'
   Custom-Edited: false
