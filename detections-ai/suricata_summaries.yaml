@@ -130178,10 +130178,10 @@
   Created-Date: '2024_08_07'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: a22356b16282bc40155c80ea6b2e16c0
+  Rule-Body-Hash: 112730cf0e9a9b02b67e688a86b5c3c1
   Ruleset: ETOPEN
-  Summary: This rule detects a possible attempt to exploit the CVE-2014-6271 vulnerability, also known as Shellshock, by examining the HTTP version number in traffic directed towards HTTP servers. The Shellshock vulnerability affects the Bash shell and allows remote attackers to execute arbitrary code, potentially gaining unauthorized control over systems. The detection is triggered by a specific content pattern found in HTTP protocol communications.
-  Updated-Date: '2026_09_08'
+  Summary: This rule detects a potential exploit attempt targeting CVE-2014-6271, commonly known as Shellshock, within an HTTP request's version number. The rule examines HTTP request lines for a specific pattern that indicates an attempt to use shell command injection to execute unauthorized commands on a targeted server. This vulnerability exploits a flaw in Bash command processing, potentially allowing attackers to take control of an affected server.
+  Updated-Date: '2026_12_02'
 '2019237':
   Created-Date: '2024_08_07'
   Custom-Edited: false
@@ -157650,10 +157650,10 @@
   Created-Date: '2024_08_07'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 49af3ab6ec42c059a266b99ff95c8a5a
+  Rule-Body-Hash: a659ea377ce9bca09122caec9559e9f0
   Ruleset: ETOPEN
-  Summary: This rule detects an attempted web server attack specifically targeting systems utilizing ImageMagick, a popular open-source image processing software suite. It addresses a known vulnerability identified as CVE-2016-3714, which involves the potential for arbitrary command execution. The rule monitors HTTP requests directed at servers, searching for patterns within the request body that suggest a malicious use of the "viewbox" parameter, potentially exploiting improper input validation to execute arbitrary commands. This vulnerability can pose significant security risks if left unmitigated.
-  Updated-Date: '2025_01_31'
+  Summary: This rule detects an attempted exploitation of a vulnerability in ImageMagick (CVE-2016-3714) through HTTP requests sent to web servers. It targets requests containing specific patterns in their bodies, which indicate an inbound attack utilizing the "mvg" format string. The detection specifically focuses on identifying suspicious URL encodings or characters within the request which are characteristic of a web application attack exploiting this vulnerability. ImageMagick is a popular software suite used for creating, editing, and converting images, and this vulnerability could allow attackers to execute arbitrary code on the server.
+  Updated-Date: '2026_12_02'
 '2022790':
   Created-Date: '2024_08_07'
   Custom-Edited: false
@@ -178610,10 +178610,10 @@
   Created-Date: '2024_08_07'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 5b0b654488f678aad1a02c44fc4726f9
+  Rule-Body-Hash: 64b09dfb5fa90b0e5a1de03c010ed157
   Ruleset: ETOPEN
-  Summary: This rule detects an attempt to exploit a vulnerability in Exim mail transfer agent versions prior to 4.90.1, specifically targeting a Base64 overflow that could lead to remote code execution (RCE). The attack involves an established TCP connection to a mail server within the home network on port 25, where a specific Base64 AUTH command sequence is used. This vulnerability is known as CVE-2018-6789, allowing attackers to execute arbitrary code on affected Exim servers.
-  Updated-Date: '2026_11_26'
+  Summary: This rule detects an attempted Remote Code Execution (RCE) exploit targeting Exim mail servers version 4.90.1 and earlier. Specifically, it identifies a Base64 overflow vulnerability during the SMTP authentication phase, linked to CVE-2018-6789. The detection focuses on SMTP traffic to internal mail servers that contains specific Base64 encoded patterns in the AUTH command, which can be indicative of an attempt to exploit this flaw.
+  Updated-Date: '2026_12_02'
 '2025428':
   Created-Date: '2024_08_06'
   Custom-Edited: false
@@ -198138,10 +198138,10 @@
   Created-Date: '2024_08_06'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: b7bedf3dc4f2186e950d7196065fa378
+  Rule-Body-Hash: 23ce1d47576d9f62c33d538ce6068364
   Ruleset: ETOPEN
-  Summary: This rule detects an attempt to exploit a remote code execution vulnerability in Webmin, identified as CVE-2019-15107. It is triggered when an established HTTP POST request is made to the server targeting the URI "/password_change.cgi" and contains specific content in the request body. This vulnerability allows attackers to execute arbitrary commands on the server by sending specially crafted requests. Webmin is a web-based interface for system administration, which can make this exploit particularly concerning as it could provide attackers administrative access to the server it's running on.
-  Updated-Date: '2025_09_24'
+  Summary: This rule detects an attempted unauthenticated remote command execution in Webmin, a popular web-based interface for system administration. The vulnerability in question is CVE-2019-15107, which is exploited via an HTTP POST request to the "/password_change.cgi" endpoint. The rule inspects traffic flowing to the server and triggers when the request contains potentially malicious patterns indicative of an attempted exploitation, such as specific embedded characters and encoding patterns used in the request body. This type of attack could potentially allow attackers to execute arbitrary commands on the server, compromising its security.
+  Updated-Date: '2026_12_02'
 '2027897':
   Created-Date: '2024_08_06'
   Custom-Edited: false
@@ -213274,34 +213274,34 @@
   Created-Date: '2024_08_06'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 22df0dc0dfad562a9d0b3234be07c055
+  Rule-Body-Hash: c4a00ee15b0d32b0d85c56dccd52340e
   Ruleset: ETOPEN
-  Summary: This rule detects an attempted remote code execution (RCE) exploit targeting multiple DrayTek products. The attack takes advantage of a vulnerability identified as CVE-2020-8515, which allows an unauthorized attacker to execute commands on affected systems before authentication. The exploit is conducted by sending a crafted HTTP POST request to the "/cgi-bin/mainfunction.cgi" endpoint with specific parameters designed to manipulate login functions. The traffic pattern is outbound from the home network to an external network, indicating potential attempts to exploit vulnerable devices from within the network.
-  Updated-Date: '2025_09_22'
+  Summary: This rule detects an attempted remote code execution (RCE) exploit in multiple DrayTek products via pre-authentication from an outbound HTTP POST request. The rule triggers when a request is sent to the server with the URI endpoint "/cgi-bin/mainfunction.cgi" and includes specific content indicating an action for login and a "keyPath" parameter. It searches for patterns in the request that suggest an injection attempt through specific characters or encoded sequences. This activity is associated with CVE-2020-8515, highlighting a vulnerability in DrayTek networking equipment that could be exploited by attackers attempting to gain unauthorized access or control.
+  Updated-Date: '2026_12_02'
 '2029805':
   Created-Date: '2024_08_07'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 386f93c3831bca23351ba0283401cd16
+  Rule-Body-Hash: c90263c0745e0a0992fe09780cfff0b2
   Ruleset: ETOPEN
-  Summary: This rule detects an attempt to exploit a known vulnerability (CVE-2020-8515) in multiple DrayTek products, allowing for remote code execution without prior authentication. The attack is identified by analyzing HTTP POST requests targeting the "/cgi-bin/mainfunction.cgi" script with specific parameters indicating a login attempt. This vulnerability allows an attacker to gain unauthorized control over networking equipment, posing a significant security risk.
-  Updated-Date: '2025_09_22'
+  Summary: This rule detects an attempted pre-authentication remote code execution (RCE) exploit targeting multiple DrayTek products. It monitors HTTP POST requests sent to a specific endpoint, "/cgi-bin/mainfunction.cgi", which include the parameter "action=login" and "keyPath=". The rule identifies potentially malicious inputs containing specific characters and encoded sequences often used in command injection attacks as described in CVE-2020-8515. This vulnerability, if successfully exploited, could allow an attacker to execute arbitrary code on the affected networking equipment without prior authentication.
+  Updated-Date: '2026_12_02'
 '2029806':
   Created-Date: '2024_08_07'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: a557766d2ae11c624c3c57eb43f6a5c0
+  Rule-Body-Hash: 3d20c7769e9fe2493781fd4be92548d7
   Ruleset: ETOPEN
-  Summary: This rule detects attempted remote code execution (RCE) exploits targeting multiple DrayTek products. Specifically, it identifies potentially malicious HTTP POST requests that target the "mainfunction.cgi" script with certain parameters, such as "action=login&keyPath=", which are indicative of a pre-authentication exploit. The rule is designed to catch outbound attempts from within the network to exploit a known vulnerability (CVE-2020-8515) in DrayTek devices that allows attackers to execute arbitrary code without needing to authenticate first.
-  Updated-Date: '2025_09_22'
+  Summary: This rule detects outbound attempts to exploit a remote code execution vulnerability in multiple DrayTek products. The vulnerability, identified as CVE-2020-8515, is pre-authentication, meaning it can be exploited without prior authentication. The rule monitors established HTTP connections where a POST request is made to the URI "/cgi-bin/mainfunction.cgi" and includes specific patterns in the request body, such as "action=login" and "keyPath=". It specifically looks for obfuscated command sequences in the payload that indicate an attempt to leverage this exploit.
+  Updated-Date: '2026_12_02'
 '2029807':
   Created-Date: '2024_08_07'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 10141226c7fc16b80dc5c1ad106931d6
+  Rule-Body-Hash: ff9b22b8fb25fa3284701f26bb684d06
   Ruleset: ETOPEN
-  Summary: This rule detects an attempted remote code execution exploit targeting multiple DrayTek products by identifying specific HTTP POST requests to the "/cgi-bin/mainfunction.cgi" URI. The detection focuses on incoming traffic where the POST request includes parameters such as "action=login&keyPath=", "&loginUser=", and "&loginPwd=" in the request body, indicating a possible pre-authentication exploit. This vulnerability is identified as CVE-2020-8515 and could allow remote attackers to execute commands on the affected devices without authentication.
-  Updated-Date: '2025_09_23'
+  Summary: This rule detects attempts to exploit a remote code execution vulnerability (CVE-2020-8515) in multiple DrayTek products before authentication occurs. The attack is identified by an inbound HTTP POST request to the URI "/cgi-bin/mainfunction.cgi" containing the strings "action=login" and "keyPath=" in the request body. The request must show characteristics of potential command injection, indicated by special characters like semicolon, dollar sign, ampersand, backtick, or encoded hex equivalents. This vulnerability affects network equipment that uses Linux-based systems and could allow an attacker to execute commands remotely if successfully exploited.
+  Updated-Date: '2026_12_02'
 '2029808':
   Created-Date: '2024_08_06'
   Custom-Edited: false
@@ -217042,10 +217042,10 @@
   Created-Date: '2024_08_07'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 0c26c76765adb10e321bedceb9aeb57f
+  Rule-Body-Hash: a087dfca22371496e2805679b11e9337
   Ruleset: ETOPEN
-  Summary: This rule detects an attempt to exploit a remote code execution vulnerability, identified as CVE-2019-19356, in the Netis WF2419 router firmware version 2.2.36123. The attack vector involves sending crafted HTTP GET requests to the target device's `/cgi-bin-igd/netcore_set.cgi` endpoint. The payload within the request contains potentially malicious commands that exhibit command injection patterns, such as specific shell metacharacters. This rule aims to identify unauthorized administrative access attempts, potentially compromising the security of the network equipment.
-  Updated-Date: '2026_11_06'
+  Summary: This rule detects an attempted remote code execution exploit targeting Netis WF2419 routers with firmware version 2.2.36123, which is vulnerable to CVE-2019-19356. The attack involves sending crafted HTTP requests to the server via the "/cgi-bin-igd/netcore_set.cgi" URI, leveraging the "tools_ip_url=" parameter in the request body to inject shell commands. This pattern matches specific malicious characters or encoded sequences that indicate an exploitation attempt. The rule is designed to monitor established traffic directed to a server within the network, aiming to identify and alert on potential unauthorized administrative actions targeting networking equipment.
+  Updated-Date: '2026_12_02'
 '2030279':
   Created-Date: '2024_08_06'
   Custom-Edited: false
@@ -227674,10 +227674,10 @@
   Created-Date: '2024_08_06'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: a916070d9d1fc2de21c4702837012c29
+  Rule-Body-Hash: a8e197adfba7a7c5b649467a92c76a3b
   Ruleset: ETOPEN
-  Summary: This rule detects an attempted remote code execution (RCE) attack targeting OpenSMTPD, a mail server software. The attack exploits a vulnerability identified as CVE-2020-7247, which could allow an attacker to execute arbitrary code on a vulnerable server. The rule triggers on SMTP traffic where a specific pattern in the "MAIL FROM" command suggests an attempted exploitation aimed at servers running OpenSMTPD.
-  Updated-Date: '2025_09_16'
+  Summary: This rule detects a potential remote code execution (RCE) attack targeting OpenSMTPD, an open-source implementation of the Simple Mail Transfer Protocol (SMTP). The specific vulnerability is identified as CVE-2020-7247 and may occur when specially crafted mail is sent to an SMTP server. The attack is directed at servers within the home network or specified SMTP servers, and it is identified by the presence of particular patterns in the email content.
+  Updated-Date: '2026_12_02'
 '2031622':
   Created-Date: '2024_08_07'
   Custom-Edited: false
@@ -240882,18 +240882,18 @@
   Created-Date: '2024_08_07'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 9dc704bc4efe44ab6d0e7966da8896dd
+  Rule-Body-Hash: aa7bb399fac074fe6ae74da834c7f6da
   Ruleset: ETOPEN
-  Summary: This rule detects an attempted remote code execution exploit targeting Cisco HyperFlex HX, specifically using a POST request to the "/storfs-asup" URI. The rule triggers when the incoming HTTP request includes the string "&token=" followed by a specific ASCII character and is directed to a server. This activity is associated with a vulnerability identified as CVE-2021-1498.
-  Updated-Date: '2025_09_11'
+  Summary: This rule detects an exploit attempt targeting Cisco HyperFlex HX, specifically identifying a remote code execution vulnerability as described in CVE-2021-1498. The detection focuses on inbound HTTP POST requests to the path "/storfs-asup" on the server, searching for potentially malicious sequences in the request body following the "token=" parameter. These sequences include special characters or escape sequences that may indicate an exploit attempt.
+  Updated-Date: '2026_12_02'
 '2033283':
   Created-Date: '2024_08_07'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 453ec0903c6946c445bbb3650e9c51ae
+  Rule-Body-Hash: d191450364340ae1943f3c4eea3f42c0
   Ruleset: ETOPEN
-  Summary: This rule detects an attempt to exploit a remote code execution vulnerability (CVE-2021-1498) in Cisco HyperFlex systems. The rule is triggered by an HTTP POST request sent to a specific URI endpoint ("/storfs-asup") and looks for specific patterns in the HTTP request body, including the presence of a token parameter. This vulnerability can potentially allow unauthorized users to execute arbitrary code on affected systems.
-  Updated-Date: '2025_09_12'
+  Summary: This rule detects an attempted exploit of a remote code execution vulnerability in Cisco HyperFlex HX, identified as CVE-2021-1498. The rule triggers when an outbound HTTP POST request is made to the "/storfs-asup" URI with a specific pattern in the request body that includes a "token=" parameter. The detection focuses on certain special characters or encoded sequences in the request, suggesting an attempt to execute arbitrary code. This vulnerability has been analyzed in detail, as referenced by security researchers, and is considered a serious threat due to its potential for granting administrative access to attackers.
+  Updated-Date: '2026_12_02'
 '2033284':
   Created-Date: '2024_08_07'
   Custom-Edited: false
@@ -441858,10 +441858,10 @@
   Created-Date: '2024_12_23'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 16be6cf1158da09170eedcae2f5bd6a3
+  Rule-Body-Hash: 849e40b17b037592de8e2a58d52c3f23
   Ruleset: ETOPEN
-  Summary: This rule detects attempts to exploit a remote code execution (RCE) vulnerability in Craft CMS, specifically by targeting a template path injection flaw identified as CVE-2024-56145. The detection involves monitoring HTTP traffic for malicious URIs that contain a specific pattern related to manipulating the templatesPath to point to an FTP location. This indicates an attempted administrative action on a web server running Craft CMS, potentially allowing attackers to execute arbitrary code.
-  Updated-Date: '2026_11_09'
+  Summary: This rule detects an attempt to exploit a remote code execution vulnerability (CVE-2024-56145) in Craft CMS by identifying a specific HTTP request pattern. The request contains a URI with a parameter `templatesPath` pointing to an FTP location, indicative of a path injection attack. Such an attack can lead to unauthorized code execution on a vulnerable web server by manipulating template paths in the Craft CMS software.
+  Updated-Date: '2026_12_02'
 '2058437':
   Created-Date: '2024_12_23'
   Custom-Edited: false
@@ -453394,10 +453394,10 @@
   Created-Date: '2025_02_05'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 2c5c48808c4251b480231639c4e11e1d
+  Rule-Body-Hash: 7bb2b83461efc41c1c0a1180d638d583
   Ruleset: ETOPEN
-  Summary: This rule detects an attempted command injection targeting the QNAP Viostor network surveillance server. Specifically, it identifies exploitation attempts of the server.cgi script's SPECIFIC_SERVER parameter using a POST request. The attack leverages special characters to inject commands, potentially exploiting CVE-2023-47565, which allows unauthenticated attackers to execute arbitrary commands on targeted systems. The vulnerability is associated with attempts to infiltrate public-facing applications, corresponding to the MITRE tactic of Initial Access.
-  Updated-Date: '2025_02_05'
+  Summary: This rule detects an attempted command injection attack targeting QNAP Viostor devices through the server.cgi script, specifically exploiting the SPECIFIC_SERVER parameter. The rule is designed to identify malicious POST requests where the URI includes "/cgi-bin/server/server.cgi" and the request body contains the pattern "SPECIFIC_SERVER=" followed by potential injection vectors such as certain special characters or commands indicative of command injection. This vulnerability is identified as CVE-2023-47565 and poses a risk of enabling unauthorized administrative access or command execution on affected systems. The intent of this detection is to thwart exploitation efforts that could lead to control over networking equipment, corresponding with known attack methodologies highlighted by associated research on spreading threats like Mirai.
+  Updated-Date: '2026_12_02'
 '2059879':
   Created-Date: '2025_02_05'
   Custom-Edited: false
@@ -453490,10 +453490,10 @@
   Created-Date: '2025_02_06'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: ed7140822b8823f6bd4650999ca29b4a
+  Rule-Body-Hash: fd4146918b0e3622d839f8c1adeaac90
   Ruleset: ETOPEN
-  Summary: This rule detects an attempted OS command injection targeting the DrayTek Gateway web management interface, specifically exploiting a vulnerability identified as CVE-2024-12987. The detection is triggered when an HTTP GET request is made to the "/cgi-bin/mainfunction.cgi/apmcfgupload" URI, which includes specific patterns in the headers suggestive of the attack. This vulnerability can potentially allow attackers to execute unauthorized commands on the server, posing significant security risks. The rule is intended to catch attempts at exploiting this specific public-facing application vulnerability by monitoring established connections to the server for malicious request patterns.
-  Updated-Date: '2025_02_06'
+  Summary: This rule detects an OS command injection vulnerability in the DrayTek Gateway Web Management Interface, identified as CVE-2024-12987. The traffic being monitored is from an external network to an internal network, specifically targeting established HTTP connections with GET requests. The rule looks for attempts to exploit the vulnerability by checking for specific content patterns in the URI related to the web management interface's configuration upload function. This attack targets publicly accessible applications, aiming to gain initial access by exploiting a public-facing interface.
+  Updated-Date: '2026_12_02'
 '2059891':
   Created-Date: '2025_02_06'
   Custom-Edited: false
@@ -503954,10 +503954,10 @@
   Created-Date: '2025_12_10'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 1d0d969dd3b40015a1bf65caaa649a56
+  Rule-Body-Hash: b633c2b1f933e5785a4afb67284195cd
   Ruleset: ETOPEN
-  Summary: This rule detects an attempt to exploit an authentication bypass vulnerability (CVE-2021-37415) in Zoho ManageEngine ServiceDesk Plus. It monitors HTTP traffic directed towards certain networks or servers in an established connection to identify requests targeting the "/api/v3/" URI. The rule uses specific patterns within the URL to match potential bypass scenarios and checks for the absence of an authorization header in incoming requests. This vulnerability can allow unauthorized access, posing a risk to web applications running this software.
-  Updated-Date: '2026_11_10'
+  Summary: This rule detects an attempt to exploit an authentication bypass vulnerability in Zoho ManageEngine ServiceDesk Plus, identified as CVE-2021-37415. The detection is triggered when an HTTP request to a server includes a crafted URI targeting the "/api/v3/" endpoint, indicating potential use of encoding tricks to bypass authentication checks. The request must be established and directed to the server, and the absence of an authorization header reinforces the exploit attempt. Zoho ManageEngine ServiceDesk Plus is a web application used for IT service management, and exploiting this vulnerability could allow unauthorized access to sensitive functions of the application.
+  Updated-Date: '2026_12_02'
 '2066202':
   Created-Date: '2025_12_10'
   Custom-Edited: false
@@ -512778,10 +512778,10 @@
   Created-Date: '2026_02_05'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: e87704455b7cb93a5162ca551de7e178
+  Rule-Body-Hash: b8aa55c29d0d46b15758fb46343087ef
   Ruleset: ETOPEN
-  Summary: This rule detects DNS queries to the domain "polygon.gateway.tenderly.co," which is associated with Blockchain RPC (Remote Procedure Call) activity. The rule triggers an alert when a query is made to this specific domain, highlighting potential interest in blockchain communication services that utilize the Tenderly platform, which provides tools for working with Ethereum smart contracts.
-  Updated-Date: '2026_02_09'
+  Summary: This rule detects DNS queries to domains within the "polygon.gateway.tenderly.co" namespace. It specifically targets queries terminating with this domain, regardless of case. The focus on such a domain suggests monitoring for activity related to blockchain RPC services, potentially indicating interest in blockchain interactions.
+  Updated-Date: '2026_12_02'
 '2067305':
   Created-Date: '2026_02_05'
   Custom-Edited: false
@@ -512874,10 +512874,10 @@
   Created-Date: '2026_02_05'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 28f2e50f60fa03e8bd4da19f6c4c5c95
+  Rule-Body-Hash: dc62e5f83c83a49c7fa2f25d431ad0d4
   Ruleset: ETOPEN
-  Summary: This rule detects network traffic where the TLS Server Name Indication (SNI) contains the domain "polygon.gateway.tenderly.co". The traffic must be an established connection from an internal network to an external network, suggesting that a client inside the network is attempting to contact a Blockchain-related service hosted at this domain.
-  Updated-Date: '2026_02_09'
+  Summary: This rule detects TLS traffic from an internal network to an external network where the Server Name Indication (SNI) in the TLS handshake contains the specific domain ".polygon.gateway.tenderly.co". The presence of this domain in the SNI indicates a connection to blockchain-related remote procedure call (RPC) services hosted by Tenderly, associated with the Polygon blockchain platform.
+  Updated-Date: '2026_12_02'
 '2067317':
   Created-Date: '2026_02_05'
   Custom-Edited: false
@@ -554858,10 +554858,10 @@
   Created-Date: '2026_10_27'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 3167de76483290d181575243cf8a0994
+  Rule-Body-Hash: 15d70c69e4891adef8b31e0dfbc2631b
   Ruleset: ETOPEN
-  Summary: This rule detects an attempted directory traversal attack on Oracle WebLogic Server, specifically targeting a vulnerability identified as CVE-2020-14750. The rule is triggered when an HTTP GET request to a server contains a suspicious URI path trying to access the "/console/" directory using encoded dot-slash patterns, potentially indicating an exploit attempt against the WebLogic console portal. This type of attack can be used to facilitate unauthorized access, possibly leading to further exploitation such as ransomware deployment.
-  Updated-Date: '2026_10_27'
+  Summary: This rule detects an attempted directory traversal attack targeting Oracle WebLogic Server, specifically exploiting a vulnerability identified as CVE-2020-14750. The attack involves HTTP requests to URLs containing encoded traversal sequences attempting to access restricted directories, particularly within the "/console/" directory, using the "GET" method to request the "console.portal" resource. This technique is typically employed to gain unauthorized access to the server and can facilitate further malicious activities, such as ransomware deployment. The rule inspects HTTP traffic directed to a server to identify such suspicious patterns indicative of this known exploit.
+  Updated-Date: '2026_12_02'
 '2072574':
   Created-Date: '2026_10_27'
   Custom-Edited: false
@@ -556658,10 +556658,10 @@
   Created-Date: '2026_11_18'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 3f792bae8aa5c433080b077dd5517728
+  Rule-Body-Hash: f360f609e061baa1994e63f603473e06
   Ruleset: ETOPEN
-  Summary: This rule detects potential activity related to the OPTIMJACK exploit kit by monitoring for TLS traffic that contains the domain ".netvigator.cc" in the Server Name Indication (SNI) field. This domain is associated with malicious activity, and the detection is triggered on traffic flowing from an internal network to an external network, specifically targeting established connections going to a server. The presence of this domain could indicate the involvement of a system in malicious communications or campaigns outlined by OPTIMJACK.
-  Updated-Date: '2026_11_18'
+  Summary: This rule detects traffic indicating the presence of the OPTIMJACK exploit kit by identifying connections where the TLS Server Name Indication (SNI) field contains the domain ".netvigator.cc". The rule monitors established connections from internal to external networks, particularly focusing on TLS communication. The domain is associated with malicious activity, and the detection is aimed at identifying potential threats linked to this specific domain name pattern used by attackers.
+  Updated-Date: '2026_12_02'
 '2072799':
   Created-Date: '2026_11_18'
   Custom-Edited: false
@@ -556698,10 +556698,10 @@
   Created-Date: '2026_11_18'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: d15a7e72d6960737e369dbb0c11a7a39
+  Rule-Body-Hash: 37aa3a8d4d91cedb4fe6e5427f00becc
   Ruleset: ETOPEN
-  Summary: This rule detects the presence of the OPTIMJACK exploit kit by identifying traffic where the TLS Server Name Indication (SNI) ends with the domain ".1y69gy2mdzaltz1.icu". When a device from a protected network attempts to communicate with external networks using this domain in the established connection, it suggests potential exploitation. The OPTIMJACK exploit kit is associated with delivering malware and has been noted for targeting well-known brands to propagate malware infections.
-  Updated-Date: '2026_11_18'
+  Summary: This rule detects the use of a malicious domain associated with the OPTIMJACK exploit kit in Transport Layer Security (TLS) Server Name Indication (SNI) field during an established connection from the internal network to an external network. The specific domain identified is "1y69gy2mdzaltz1.icu", which has been reported in connection with widespread malware infections targeting well-known brands. The alert is triggered when this domain is observed in the TLS negotiation, indicating a potential exploitation attempt.
+  Updated-Date: '2026_12_02'
 '2072804':
   Created-Date: '2026_11_18'
   Custom-Edited: false
@@ -557298,10 +557298,10 @@
   Created-Date: '2026_12_01'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 7f314d33e9d35712b8a1773ef8ec5da1
+  Rule-Body-Hash: 4a3def500977ebca4f6ee152f1bd8ca1
   Ruleset: ETOPEN
-  Summary: This rule detects DNS queries for the domain "kinesis.korakanokorganic.com," which is associated with the command and control (C2) activity of the Gholoader malware. Gholoader, identified as part of the SocGholish malware family, is typically used to deliver malicious payloads and is known to target client endpoints. The detection of such domains in DNS lookups can indicate possible Trojan activity, exploitation kit usage, and suggest involvement with TA569, a threat actor utilizing compromised websites to distribute malware.
-  Updated-Date: '2026_12_01'
+  Summary: This rule detects domain name system (DNS) queries for the domain "kinesis.korakanokorganic.com," which is associated with command and control (C&C) activity by the TA569 threat actor, using the Gholoader malware. Gholoader is known for being utilized in malicious campaigns, often to deliver payloads or further exploit kits to compromised web browsers on client endpoints. This malware activity is typically linked to the SocGholish malware family, targeting client endpoints through compromised websites and leveraging this specific domain as part of its C&C infrastructure.
+  Updated-Date: '2026_12_02'
 '2072879':
   Created-Date: '2026_12_01'
   Custom-Edited: false
@@ -557310,6 +557310,46 @@
   Ruleset: ETOPEN
   Summary: This rule detects the use of a specific Command and Control (CnC) domain, "kinesis.korakanokorganic.com," in the Server Name Indication (SNI) field of TLS traffic. The domain is associated with the malware loader known as Gholoader, which is linked to the TA569 threat group. The detection is important for identifying potential malware activity involving the SocGholish malware family, which often utilizes compromised websites as part of its distribution and exploitation strategies.
   Updated-Date: '2026_12_01'
+'2072880':
+  Created-Date: '2026_12_02'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 99f2cd7cf486d60b8dd89deb4560bd65
+  Ruleset: ETOPEN
+  Summary: This rule detects DNS queries to domains ending in ".buzz," which may indicate potential information regarding activities or trends involving such domains.
+  Updated-Date: '2026_12_02'
+'2072881':
+  Created-Date: '2026_12_02'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: ef1a74eb38fa63deeeee6f718e91f5d5
+  Ruleset: ETOPEN
+  Summary: This rule detects the use of a domain with the ".buzz" top-level domain in the Server Name Indication (SNI) field of a Transport Layer Security (TLS) handshake. It is triggered when an internal client, designated as part of $HOME_NET, establishes a connection to an external server, marked as part of $EXTERNAL_NET, and the connection is an established flow to the server. This type of detection is often used for monitoring unusual or potentially suspicious domain usage patterns.
+  Updated-Date: '2026_12_02'
+'2072882':
+  Created-Date: '2026_12_02'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 07d98ac4dc2bb9c69a463da50759c51e
+  Ruleset: ETOPEN
+  Summary: This rule detects an attempt to exploit a command injection vulnerability in ASUS RT-AX55 routers, identified as CVE-2023-39780. An attacker can exploit this by sending a maliciously crafted HTTP POST request to the "/start_apply.htm" endpoint on the router. The attack involves using specific characters or sequences in the request body that indicate an attempt to inject operating system commands. The detection specifically targets the presence of certain characters encoded or unencoded, such as semicolons, newlines, backticks, pipes, dollars, and double ampersands, which are characteristic of command injection attempts.
+  Updated-Date: '2026_12_02'
+'2072883':
+  Created-Date: '2026_12_02'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: ace28e9271b812dc513a344401f01794
+  Ruleset: ETOPEN
+  Summary: This rule detects attempts to exploit a vulnerability known as CVE-2024-55956 in Cleo MFT, a managed file transfer solution. Specifically, it identifies a malicious POST request made to the "/Synchronization" URI that contains specific headers and body content indicative of an arbitrary file write attack. Such requests often aim to compromise vulnerable web applications by writing unauthorized files, potentially enabling further infiltration or data exfiltration by the attacker.
+  Updated-Date: '2026_12_02'
+'2072884':
+  Created-Date: '2026_12_02'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 58790301a77eb8c6bfb5c0c920c772f4
+  Ruleset: ETOPEN
+  Summary: This rule detects an attempted command injection exploit targeting the Telnet service on Zyxel devices, specifically related to CVE-2024-40891. The attack leverages Telnet connections to execute unauthorized shell commands such as "cat," "ifconfig," "ping," "ps," "pwd," "tftp," or "wlctl," indicating an intrusion attempt. The pattern includes command terminators and is directed at paths under "/bin/". This exploit poses a threat to servers within the specified network, aiming to gain unauthorized administrative access.
+  Updated-Date: '2026_12_02'
 '2100110':
   Created-Date: '2024_08_07'
   Custom-Edited: false
