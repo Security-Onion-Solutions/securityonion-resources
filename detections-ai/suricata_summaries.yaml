@@ -331842,34 +331842,34 @@
   Created-Date: '2024_08_06'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 3a994cbc2c762709862d4b3183e7d642
+  Rule-Body-Hash: 1137d954cebd7c1b183fd233c2437014
   Ruleset: ETOPEN
-  Summary: This rule detects a potential exploitation attempt of Microsoft Outlook's elevation of privilege vulnerability, identified as CVE-2023-23397. It specifically looks for patterns associated with malicious payloads that may be delivered via SMTP, indicating an underlying exploit attempt. The rule examines base64-decoded data within email traffic for certain byte sequences and strings indicative of this vulnerability, aiming to identify and mitigate potential security threats related to this specific vulnerability in Outlook.
-  Updated-Date: '2025_08_26'
+  Summary: This rule detects the presence of a malicious payload associated with the Microsoft Outlook vulnerability, specifically CVE-2023-23397, which can be exploited for elevation of privilege. The detection focuses on SMTP traffic directed to designated networks or servers and looks for a specific base64-encoded pattern that indicates the presence of the payload. The rule examines the transmission to decode the base64 data and checks for identifying characteristics of the malicious artifact, which include certain hexadecimal values and patterns resembling a task file path. This monitoring helps identify malicious attempts to exploit this vulnerability within email communications.
+  Updated-Date: '2026_12_03'
 '2044681':
   Created-Date: '2024_08_07'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 15f5533d320bf94197fd042467109f02
+  Rule-Body-Hash: e837095f19697828a396d3efc64eedcd
   Ruleset: ETOPEN
-  Summary: This rule detects a potential elevation of privilege exploit targeting Microsoft Outlook, identified as CVE-2023-23397. It identifies specific payload characteristics that suggest an attack attempt, using notable markers, such as encoded baseline patterns and specific message content formats typical in such exploits. This detection method involves checking for base64-decoded data that starts with certain hexadecimal sequences, indicative of this vulnerability. This type of alert typically signifies an attempted use of this particular exploit within email communications.
-  Updated-Date: '2025_08_26'
+  Summary: This rule detects an exploitation attempt targeting Microsoft Outlook through a specific payload indicative of an elevation of privilege vulnerability identified as CVE-2023-23397. The rule is designed to trigger when SMTP traffic, destined to a mail server within a defined home network, contains a specific sequence of base64-encoded content that resembles malicious data structures used in this exploit. It further inspects the decoded content for patterns typically associated with a Microsoft mail note, which signals a potential attempt to compromise the system by leveraging this vulnerability. The exploit references and leverages publicly available information to aid in detection and mitigation efforts against this security threat.
+  Updated-Date: '2026_12_03'
 '2044682':
   Created-Date: '2024_08_06'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 2fbff2cc4bbf2f360f986c49169695d3
+  Rule-Body-Hash: f4b228035a5790feeaf13b21868e7be7
   Ruleset: ETOPEN
-  Summary: This rule detects a potential exploitation attempt targeting Microsoft Outlook by identifying a suspicious payload related to an elevation of privilege vulnerability, specifically noted as CVE-2023-23397. The detection is triggered by matching certain patterns within SMTP traffic, including specific base64-encoded content and other indicative byte sequences. This vulnerability allows an attacker to execute tasks that could lead to unauthorized privilege escalation within the application.
-  Updated-Date: '2025_08_26'
+  Summary: This rule detects a potential exploitation attempt targeting a vulnerability in Microsoft Outlook, specifically CVE-2023-23397, which allows an elevation of privilege. The malicious activity is identified in SMTP traffic directed at designated home networks or SMTP servers. It involves a crafted payload that is base64 encoded within the email content, characterized by specific patterns and header markers associated with task handling functions in Outlook. This exploit can enable unauthorized actions on the affected Microsoft Outlook client, posing a risk to system security.
+  Updated-Date: '2026_12_03'
 '2044683':
   Created-Date: '2024_08_06'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 9e3e539ee0f10a64138e9846f38a95b9
+  Rule-Body-Hash: 01db3f3c2d868c83f06c551d11034134
   Ruleset: ETOPEN
-  Summary: This rule detects a potential exploitation attempt targeting a vulnerability in Microsoft Outlook, identified as CVE-2023-23397. The rule specifically looks for an encoded payload within SMTP traffic that might indicate an elevation of privilege attack. Key indicators in the payload include specific encoded strings and patterns that suggest the attempted exploitation of a Microsoft Outlook weakness, which could allow privilege escalation. This detection aims to identify malicious activities related to this particular vulnerability, ensuring networks remain protected against such security threats.
-  Updated-Date: '2025_08_26'
+  Summary: This rule detects a potential exploit targeting Microsoft Outlook, specifically aimed at an elevation of privilege vulnerability identified as CVE-2023-23397. The rule is triggered when an SMTP communication is directed to a server, focusing on an established flow. It searches for a recognizable payload starting with a Base64 string pattern including the header "Microsoft Mail.Note" followed by specific encoded content relevant to the exploit. The detection method incorporates multiple content checks, including Base64 decoding and specific string patterns, to identify malicious payloads that attempt to exploit this vulnerability.
+  Updated-Date: '2026_12_03'
 '2044684':
   Created-Date: '2024_08_07'
   Custom-Edited: false
@@ -557306,10 +557306,10 @@
   Created-Date: '2026_12_01'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 75fa988b8706133e94959e16780665ed
+  Rule-Body-Hash: e14cbbd07038f2fb3c4a0cd0fa230797
   Ruleset: ETOPEN
-  Summary: This rule detects the use of a specific Command and Control (CnC) domain, "kinesis.korakanokorganic.com," in the Server Name Indication (SNI) field of TLS traffic. The domain is associated with the malware loader known as Gholoader, which is linked to the TA569 threat group. The detection is important for identifying potential malware activity involving the SocGholish malware family, which often utilizes compromised websites as part of its distribution and exploitation strategies.
-  Updated-Date: '2026_12_01'
+  Summary: This rule detects communication with a command and control (CnC) domain associated with the TA569 Gholoader malware by identifying a specific server name in the TLS Server Name Indication (SNI) field. It targets traffic to the domain "kinesis.korakanokorganic.com" during established TLS sessions originating from a protected network to an external network. The presence of this domain in the SNI field is used to identify potential activity related to SocGholish malware, which is known for being part of an exploit kit associated with compromised websites.
+  Updated-Date: '2026_12_03'
 '2072880':
   Created-Date: '2026_12_02'
   Custom-Edited: false
@@ -557322,10 +557322,10 @@
   Created-Date: '2026_12_02'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: ef1a74eb38fa63deeeee6f718e91f5d5
+  Rule-Body-Hash: b8798a9708c89db8ffdedc6f1ca98992
   Ruleset: ETOPEN
-  Summary: This rule detects the use of a domain with the ".buzz" top-level domain in the Server Name Indication (SNI) field of a Transport Layer Security (TLS) handshake. It is triggered when an internal client, designated as part of $HOME_NET, establishes a connection to an external server, marked as part of $EXTERNAL_NET, and the connection is an established flow to the server. This type of detection is often used for monitoring unusual or potentially suspicious domain usage patterns.
-  Updated-Date: '2026_12_02'
+  Summary: This rule detects the presence of a .buzz domain in the Server Name Indication (SNI) field during a TLS handshake. It is triggered when a client from the internal network establishes a TLS connection to an external server and the domain in the SNI field ends with ".buzz". The rule helps monitor certain traffic that may be associated with specific patterns or activities linked to the .buzz top-level domain.
+  Updated-Date: '2026_12_03'
 '2072882':
   Created-Date: '2026_12_02'
   Custom-Edited: false
@@ -557338,10 +557338,10 @@
   Created-Date: '2026_12_02'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: ace28e9271b812dc513a344401f01794
+  Rule-Body-Hash: 7faba2f8e3de25f84a508a958fad6eb9
   Ruleset: ETOPEN
-  Summary: This rule detects attempts to exploit a vulnerability known as CVE-2024-55956 in Cleo MFT, a managed file transfer solution. Specifically, it identifies a malicious POST request made to the "/Synchronization" URI that contains specific headers and body content indicative of an arbitrary file write attack. Such requests often aim to compromise vulnerable web applications by writing unauthorized files, potentially enabling further infiltration or data exfiltration by the attacker.
-  Updated-Date: '2026_12_02'
+  Summary: This rule detects an attempted arbitrary file write vulnerability in Cleo Managed File Transfer (MFT) software, specifically targeting vulnerability CVE-2024-55956. It identifies malicious HTTP POST requests directed towards servers that include specific patterns in the request URI and headers, such as "/Synchronization" and the header "vlsync". The rule further examines the HTTP request body to find specific content associated with the attack, such as "receivedreceipt;" and "path=". This detection is crucial for identifying unauthorized attempts to exploit the Cleo MFT application to write arbitrary files to the server, potentially compromising the system.
+  Updated-Date: '2026_12_03'
 '2072884':
   Created-Date: '2026_12_02'
   Custom-Edited: false
@@ -557350,6 +557350,30 @@
   Ruleset: ETOPEN
   Summary: This rule detects an attempted command injection exploit targeting the Telnet service on Zyxel devices, specifically related to CVE-2024-40891. The attack leverages Telnet connections to execute unauthorized shell commands such as "cat," "ifconfig," "ping," "ps," "pwd," "tftp," or "wlctl," indicating an intrusion attempt. The pattern includes command terminators and is directed at paths under "/bin/". This exploit poses a threat to servers within the specified network, aiming to gain unauthorized administrative access.
   Updated-Date: '2026_12_02'
+'2072885':
+  Created-Date: '2026_12_03'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 2504358154b7a134220ae08b820a0f33
+  Ruleset: ETOPEN
+  Summary: This rule detects potential exploitation attempts of a Microsoft Outlook vulnerability, specifically the CVE-2023-23397, which can lead to an elevation of privilege. The detection targets SMTP traffic within an established connection directed to server addresses, specifically scanning for a particular payload pattern indicative of this vulnerability. The rule examines the message content for certain hexadecimal sequences and string patterns associated with potentially malicious Outlook appointment items. Such detection helps in identifying unauthorized privilege escalation attempts leveraging this specific vulnerability within network communications.
+  Updated-Date: '2026_12_03'
+'2072886':
+  Created-Date: '2026_12_03'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 37f7d902ab255fd3ada3c2ab73d3caca
+  Ruleset: ETOPEN
+  Summary: This rule detects a potential exploitation attempt targeting Microsoft Outlook. It identifies payloads that may be related to an elevation of privilege vulnerability identified as CVE-2023-23397. The rule triggers when specific content patterns, indicative of malicious activity, are observed in SMTP traffic destined for servers or networks specified by `$HOME_NET` and `$SMTP_SERVERS`. The payload under scrutiny typically appears in established connections directed towards the server and includes patterns resembling Microsoft Outlook appointment files.
+  Updated-Date: '2026_12_03'
+'2072887':
+  Created-Date: '2026_12_03'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 2f8746251636b1d11bd8144888942fb4
+  Ruleset: ETOPEN
+  Summary: This rule detects a potential anomaly where a single null byte (0x00) is sent over an established TCP connection to a server on port 443, in a session that does not use the TLS protocol. If this behavior occurs three times within a 60-second period from the same source, it triggers an alert. This pattern may indicate suspicious activity, as port 443 is commonly used for secure web traffic, typically employing TLS encryption.
+  Updated-Date: '2026_12_03'
 '2100110':
   Created-Date: '2024_08_07'
   Custom-Edited: false
