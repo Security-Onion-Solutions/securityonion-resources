@@ -223242,10 +223242,10 @@
   Created-Date: '2024_08_07'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 326e4b28b88fbe1c536710687c59f513
+  Rule-Body-Hash: 9c18acf125d3a9681ac160d0568d5431
   Ruleset: ETOPEN
-  Summary: This rule detects an attempted authentication bypass exploit targeting Citrix Application Delivery Controller vulnerabilities, specifically CVE-2020-8193. This exploit involves a crafted HTTP POST request directed at servers, containing specific content that indicates an attempt to bypass authentication using the username "nsroot" and manipulating a login challenge session ID. The rule focuses on detecting HTTP requests with particular attributes related to Citrix product vulnerabilities aimed at gaining unauthorized administrative access to the targeted server.
-  Updated-Date: '2026_11_20'
+  Summary: This rule detects an attempted authentication bypass exploit targeting Citrix Application Delivery Controller (ADC) devices. It specifically identifies HTTP POST requests sent to a server that contain maliciously crafted parameters in an attempt to exploit the CVE-2020-8193 vulnerability. The rule looks for specific patterns in the URI and the request body, such as parameters associated with login challenges and responses, and the presence of "username=nsroot." Additionally, it checks that the request body begins with "<appfwprofile," indicating a potential attempt to bypass security measures to gain unauthorized access.
+  Updated-Date: '2026_12_04'
 '2031068':
   Created-Date: '2024_08_07'
   Custom-Edited: false
@@ -453114,10 +453114,10 @@
   Created-Date: '2025_02_04'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: d62f390ee7b9b45091683e2b89f158a8
+  Rule-Body-Hash: 4cd4e5f595c774a0a49cc64e97cdc480
   Ruleset: ETOPEN
-  Summary: This rule detects an unauthenticated path traversal attack targeting SimpleHelp Support Server, specifically aiming to access the file "serverconfig.xml" using directory traversal sequences. This vulnerability is identified as CVE-2024-57727. The rule is triggered by an HTTP GET request containing patterns that attempt to traverse directories, indicating potential exploitation of a public-facing application for initial access. The detection focuses on malicious requests to the server configured to examine both the request method and URI for the exploit pattern.
-  Updated-Date: '2025_02_04'
+  Summary: This rule detects an attempted unauthenticated path traversal attack targeting SimpleHelp Support Server software, specifically aiming to access the 'serverconfig.xml' file. The attack involves crafting HTTP GET requests that exploit the path traversal vulnerability by using various Unicode and URL-encoded sequences. This vulnerability, identified as CVE-2024-57727, allows an attacker to potentially access sensitive server configuration files, which could lead to unauthorized data disclosure or further exploitation of the system.
+  Updated-Date: '2026_12_04'
 '2059844':
   Created-Date: '2025_02_04'
   Custom-Edited: false
@@ -456210,10 +456210,10 @@
   Created-Date: '2025_02_21'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 4821a5eea8f3c08893ab569a20ea4f61
+  Rule-Body-Hash: d6b5dcd02292553a2cddae6df1af9fd1
   Ruleset: ETOPEN
-  Summary: This rule detects an attempt to exploit an absolute path traversal vulnerability in Ivanti Endpoint Manager (EPM), specifically targeting its VulCore.asmx component. The exploit involves sending a POST request with a crafted URI and specific headers, including a "soapaction" and a particular XML payload, attempting to leverage the CVE-2024-13159 vulnerability. This type of attack could allow unauthorized access to sensitive directories or files on the targeted server by manipulating the request's path traversal patterns.
-  Updated-Date: '2025_03_11'
+  Summary: This rule detects an attempt to exploit a known vulnerability, CVE-2024-13159, in Ivanti Endpoint Manager. The attack involves an absolute path traversal using a specific POST request to the endpoint `/WSVulnerabilityCore/VulCore.asmx`, which includes a SOAP action method `gethashforwildcardrecursive` and a request body containing `<wildcard>\\`. These characteristics are indicative of web application attacks targeting exposed applications running Ivanti software, aiming to gain unauthorized access or disclosure of sensitive information through path traversal.
+  Updated-Date: '2026_12_04'
 '2060233':
   Created-Date: '2025_02_21'
   Custom-Edited: false
@@ -518834,10 +518834,10 @@
   Created-Date: '2026_03_10'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: a021b5f78da72c03a8ccac04e89d4434
+  Rule-Body-Hash: 2306bffe2ada804c9450be1f908f57fc
   Ruleset: ETOPEN
-  Summary: This rule detects HTTP requests from an internal network to external destinations that are attempting to resolve domains ending with ".christianfaure.com," which are associated with dynamic DNS services. Such requests may indicate communication attempts with a dynamic DNS provider often used for command and control purposes, as outlined in MITRE ATT&CK techniques. The rule examines established connections specifically targeting hosts and flags any HTTP request with this particular domain, which is listed in a known registry for further awareness.
-  Updated-Date: '2026_03_10'
+  Summary: This rule detects HTTP requests from an internal network to an external network, specifically targeting domains ending with ".christianfaure.com." These domains are associated with dynamic DNS services, which can be used for command and control activities by malware. The detection is relevant for identifying potential unauthorized or malicious use of dynamic DNS resolutions, as indicated by its links to a known dynamic DNS registry.
+  Updated-Date: '2026_12_04'
 '2068062':
   Created-Date: '2026_03_10'
   Custom-Edited: false
@@ -557374,6 +557374,118 @@
   Ruleset: ETOPEN
   Summary: This rule detects a potential anomaly where a single null byte (0x00) is sent over an established TCP connection to a server on port 443, in a session that does not use the TLS protocol. If this behavior occurs three times within a 60-second period from the same source, it triggers an alert. This pattern may indicate suspicious activity, as port 443 is commonly used for secure web traffic, typically employing TLS encryption.
   Updated-Date: '2026_12_03'
+'2072888':
+  Created-Date: '2026_12_04'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 59600d180d53fd98e64aeb1e8d563cfc
+  Ruleset: ETOPEN
+  Summary: This rule detects an access control bypass vulnerability in Adobe ColdFusion, identified as CVE-2023-38205, by examining HTTP traffic. It targets requests made to the server that contain specific patterns in the URI, particularly focusing on sequences resembling directory traversal or evasion techniques related to the "restplay/" directory path and the ".cfcm" file extension. The rule scrutinizes established server connections, aiming to identify potential exploitation attempts that could lead to unauthorized access to ColdFusion server resources.
+  Updated-Date: '2026_12_04'
+'2072889':
+  Created-Date: '2026_12_04'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 1aa7c774c0e8dd076fecd6cf70afc915
+  Ruleset: ETOPEN
+  Summary: This rule detects an access control bypass vulnerability (CVE-2023-38205) in Adobe ColdFusion, specifically targeting the path "cfide/restplay/". The detection focuses on potential directory traversal and file extension attempts within this path, which could exploit the application to gain unauthorized access. The rule is designed to trigger on established HTTP connections directed towards a server when the URI path of the request matches specific patterns indicative of an exploit attempt, thereby helping to identify potential web application attacks against Adobe ColdFusion services.
+  Updated-Date: '2026_12_04'
+'2072890':
+  Created-Date: '2026_12_04'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: eb0b2ec2b471816eaebf3685a9f54194
+  Ruleset: ETOPEN
+  Summary: This rule detects attempts to exploit an access control bypass vulnerability in Adobe ColdFusion, specifically targeting the "/cfide/administrator" URI path. The exploit involves manipulating the URI with certain encoded characters to bypass access controls, which can lead to unauthorized access to administrative functionalities in ColdFusion. This is associated with CVE-2023-38205, indicating a recognized security weakness in the ColdFusion software that has been documented and addressed.
+  Updated-Date: '2026_12_04'
+'2072891':
+  Created-Date: '2026_12_04'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: a8691d3a1a60b33b0fd85fa079f8ddd7
+  Ruleset: ETOPEN
+  Summary: This rule detects an attempt to exploit an access control bypass vulnerability in Adobe ColdFusion, identified as CVE-2023-38205. The attack involves a URL targeting the cfide/adminapi/ directory on a ColdFusion server, utilizing obfuscation techniques such as encoding or using unconventional characters to bypass access controls. This rule focuses on established HTTP connections directed towards a server within a monitored network to identify potential exploitation attempts against the ColdFusion application.
+  Updated-Date: '2026_12_04'
+'2072892':
+  Created-Date: '2026_12_04'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 0a581c6708b3f487aff0acd67ef164ce
+  Ruleset: ETOPEN
+  Summary: This rule detects an attempted access control bypass vulnerability in Adobe ColdFusion identified as CVE-2023-38205. It monitors HTTP requests directed to servers within the network to identify suspicious URI patterns associated with this exploit. Specifically, the rule looks for a certain encoded directory traversal sequence leading to sensitive ColdFusion files, indicating a potential attack on the web application. This type of attack targets publicly exposed applications to gain unauthorized access, thus compromising security.
+  Updated-Date: '2026_12_04'
+'2072893':
+  Created-Date: '2026_12_04'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 9a0bd15bc25b1dc298c1521d9b9a4f18
+  Ruleset: ETOPEN
+  Summary: This rule detects an access control bypass vulnerability in Adobe ColdFusion, specifically related to CVE-2023-38205. It triggers when a specific HTTP URI request is made to a server, targeting the path "cfide/componentutils/" in the URL. The rule identifies potential attempts to exploit the vulnerability through various encoding representations, which may include directory traversal patterns and file manipulation attempts characteristic of the identified CVE. This is indicative of a web application attack aiming for initial access to the server by exploiting public-facing components in Adobe ColdFusion.
+  Updated-Date: '2026_12_04'
+'2072894':
+  Created-Date: '2026_12_04'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 304b7d6c729aad9e727d08631354da85
+  Ruleset: ETOPEN
+  Summary: This rule detects attempts to exploit an access control bypass vulnerability in Adobe ColdFusion, identified as CVE-2023-38205. It targets HTTP traffic directed at a server within the protected network. The rule specifically looks for requests to the "cfide/wizards/" directory that contain certain obfuscated patterns designed to bypass access controls. This behavior could enable unauthorized access to ColdFusion server functionality, indicating a web application attack aimed at exploiting a public-facing application for initial access.
+  Updated-Date: '2026_12_04'
+'2072895':
+  Created-Date: '2026_12_04'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 279f76207a0931f8953cd3c1f1ef5cc7
+  Ruleset: ETOPEN
+  Summary: This rule detects attempts to exploit an access control bypass vulnerability in Adobe ColdFusion, identified as CVE-2023-38205. It specifically monitors for HTTP requests targeting paths within a ColdFusion directory structure, such as "cfide/wizards/". The rule looks for patterns in the URI that suggest directory traversal, aiming to identify malicious access to ColdFusion Markup files (.cfcm) within the "cfide/wizards" directory. This vulnerability could potentially allow unauthorized users to access administrative functionalities, posing a risk to server security.
+  Updated-Date: '2026_12_04'
+'2072896':
+  Created-Date: '2026_12_04'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 74b42ff2b18acfda006ede8d3faf59b4
+  Ruleset: ETOPEN
+  Summary: This rule detects attempts to exploit an access control bypass vulnerability in Adobe ColdFusion, specifically targeting the `cfide/servermanager` directory as described in CVE-2023-38205. The attack typically involves crafted HTTP requests containing obfuscated or encoded paths leading to the ColdFusion server manager interface, which may allow an unauthorized user to gain access to restricted areas of a web server. This vulnerability can be exploited to bypass security controls and potentially allow unauthorized access to sensitive server functions.
+  Updated-Date: '2026_12_04'
+'2072897':
+  Created-Date: '2026_12_04'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: db9de0e76859e8a8c080e2ae934bf7d4
+  Ruleset: ETOPEN
+  Summary: This rule detects attempts to exploit a known access control bypass vulnerability in Adobe ColdFusion, identified as CVE-2023-38205. It specifically monitors HTTP traffic directed towards the server in an established connection, looking for URI patterns indicative of an attempted breach through the CFIDE lockdown directories. The rule examines paths that utilize encoded characters often used in directory traversal attacks, such as those replacing slashes or dots, to access ColdFusion lockdown configuration files. This detection aids in identifying potential exploitation efforts targeting the ColdFusion server's web application layer.
+  Updated-Date: '2026_12_04'
+'2072898':
+  Created-Date: '2026_12_04'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 68792480bc19f6231d1e77d0f4305398
+  Ruleset: ETOPEN
+  Summary: This rule detects DNS queries for the command and control (C&C) domain "api-v2.kukrascoltd.com" associated with the TA569 Gholoader malware family, which is part of the SocGholish exploit kit. It targets client endpoints through web browsers and indicates potential trojan activity by detecting attempts to resolve this domain in DNS lookups.
+  Updated-Date: '2026_12_04'
+'2072899':
+  Created-Date: '2026_12_04'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 91197e9d3f75e1f822392a204eba35d3
+  Ruleset: ETOPEN
+  Summary: This rule detects network traffic indicative of communication with a command and control (CnC) server associated with the TA569 threat group using the Gholoader malware. Specifically, it identifies connections to the domain "api-v2.kukrascoltd.com" in the Server Name Indication (SNI) field of TLS traffic. Gholoader is a malware loader commonly used to deliver additional malicious payloads onto compromised client endpoints. The detection is configured to trigger on outgoing TLS connections from a monitored internal network to external networks, highlighting potential Trojan activity that targets web browsers on client machines.
+  Updated-Date: '2026_12_04'
+'2072900':
+  Created-Date: '2026_12_04'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 27971a6f4e0e157f08738312b6996852
+  Ruleset: ETOPEN
+  Summary: This rule detects DNS queries associated with the Win32/Lumma Stealer, a type of malware known for stealing sensitive information from infected systems. Specifically, it looks for DNS lookups to the domain "kusmanin.fun," which is indicative of communication with a command-and-control (CnC) server used by the Lumma Stealer malware. The rule applies to DNS traffic from internal networks and marks such activity as malicious, reflecting a high confidence in the detection of command-and-control communication attempts via application layer protocols.
+  Updated-Date: '2026_12_04'
+'2072901':
+  Created-Date: '2026_12_04'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 538b2749304e72f09840cfebbad0f7cb
+  Ruleset: ETOPEN
+  Summary: This rule detects network connections where the TLS Server Name Indication (SNI) contains the domain name "kusmanin.fun". This domain is associated with the Lumma Stealer malware, which is a type of malicious software designed to steal sensitive information from infected systems. The rule monitors for established connections directed to a server and flags communications to the specified domain as it is indicative of command and control activities linked to Lumma Stealer. The detection relies on identifying the domain in the SNI field during TLS handshake processes.
+  Updated-Date: '2026_12_04'
 '2100110':
   Created-Date: '2024_08_07'
   Custom-Edited: false
