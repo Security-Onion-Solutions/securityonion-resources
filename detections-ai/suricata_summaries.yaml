@@ -246554,10 +246554,10 @@
   Created-Date: '2024_08_07'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: a82535af38d49e158b675a9a6d37a2ae
+  Rule-Body-Hash: 69d1d06c2eb81fd9cd45da7819f30695
   Ruleset: ETOPEN
-  Summary: This rule detects an attempted cross-site scripting (XSS) attack targeting Cisco ASA devices, specifically aiming to exploit the vulnerability identified as CVE-2020-3580. It triggers on HTTP POST requests sent to the "/+CSCOE+/saml/sp/acs?tgname=" URI, capturing attempts to inject malicious scripts into the request body as indicated by the presence of specific encoded characters. The vulnerability affects web server applications and involves networking equipment, indicating its significance for network security.
-  Updated-Date: '2025_09_09'
+  Summary: This rule detects an attempted cross-site scripting (XSS) attack targeting Cisco Adaptive Security Appliance (ASA) software, specifically related to the vulnerability identified as CVE-2020-3580. The attack is recognized through an HTTP POST request directed at a specific Uniform Resource Identifier (URI), which includes a query string parameter often used in vulnerability exploits involving Security Assertion Markup Language (SAML) responses. The detection mechanism looks for suspicious patterns in the request body that resemble scripting or iframe injection attempts, which are indicative of an XSS attack.
+  Updated-Date: '2026_12_07'
 '2033995':
   Created-Date: '2024_08_07'
   Custom-Edited: false
@@ -553986,10 +553986,10 @@
   Created-Date: '2026_10_16'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 88be8fd3cec2cf9fa749379d815d7db9
+  Rule-Body-Hash: eb25e696835e4d23f5b52a2d2f034dd2
   Ruleset: ETOPEN
-  Summary: This rule detects DNS queries for the domain "ads-monitor.xyz," which is associated with the AdFection malware. AdFection is known for turning targeted advertisements into conduits for spyware. This rule is intended to identify potential spyware activity originating from the AdFection malware on client endpoints, affecting web browsers and devices running Android and iOS.
-  Updated-Date: '2026_10_16'
+  Summary: This rule detects DNS queries for the domain "ads-monitor.xyz," which is associated with AdFection, a type of spyware that utilizes targeted advertisements as a vector for infection. The rule is intended to identify potential threats against client endpoints such as web browsers and operating systems like Android and iOS by observing any DNS lookups to this known malicious domain.
+  Updated-Date: '2026_12_07'
 '2072465':
   Created-Date: '2026_10_16'
   Custom-Edited: false
@@ -557218,10 +557218,10 @@
   Created-Date: '2026_11_26'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 776e226ac50ce50f65041ea7011a749b
+  Rule-Body-Hash: c25e0415c9a766d1dc8a1e7e54cac5da
   Ruleset: ETOPEN
-  Summary: This rule detects a DNS query for the domain "pics.huidetrading.com," which is associated with the TA569 threat actor using the Gholoader malware. This detection is indicative of command and control (C2) activity, potentially relating to the SocGholish malware family, which is known to exploit compromised websites. The rule triggers when a query of 21 bytes in size matches the specified domain, disregarding case sensitivity. This activity is classified as major in severity, impacting client endpoints via web browsers, with a low performance impact on the monitoring system.
-  Updated-Date: '2026_11_26'
+  Summary: This rule detects DNS queries for the domain "pics.huidetrading.com," which is indicative of command and control (C2) traffic related to the TA569 malware group and the Gholoader (SocGholish) malware. Gholoader is known for distributing malware via compromised websites and is utilized by threat actor groups for cyber exploitation activities. This detection is triggered by queries matching the specified domain in a DNS lookup, reflecting potential communication with malicious infrastructure.
+  Updated-Date: '2026_12_07'
 '2072869':
   Created-Date: '2026_11_26'
   Custom-Edited: false
@@ -557314,10 +557314,10 @@
   Created-Date: '2026_12_02'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 99f2cd7cf486d60b8dd89deb4560bd65
+  Rule-Body-Hash: 5f37455d2ae89746a0a578fd0ad537c3
   Ruleset: ETOPEN
-  Summary: This rule detects DNS queries to domains ending in ".buzz," which may indicate potential information regarding activities or trends involving such domains.
-  Updated-Date: '2026_12_02'
+  Summary: This rule detects DNS queries that end with the ".buzz" domain. It is designed to monitor network activity, particularly looking for patterns indicative of potential information-seeking or surveillance actions through the use of this specific top-level domain. The rule is intended to provide informational alerts with low performance impact, enhancing visibility into DNS activities within the network environment.
+  Updated-Date: '2026_12_07'
 '2072881':
   Created-Date: '2026_12_02'
   Custom-Edited: false
@@ -557466,10 +557466,10 @@
   Created-Date: '2026_12_04'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 91197e9d3f75e1f822392a204eba35d3
+  Rule-Body-Hash: f41ee15b8eeee71327ff14b9703773f8
   Ruleset: ETOPEN
-  Summary: This rule detects network traffic indicative of communication with a command and control (CnC) server associated with the TA569 threat group using the Gholoader malware. Specifically, it identifies connections to the domain "api-v2.kukrascoltd.com" in the Server Name Indication (SNI) field of TLS traffic. Gholoader is a malware loader commonly used to deliver additional malicious payloads onto compromised client endpoints. The detection is configured to trigger on outgoing TLS connections from a monitored internal network to external networks, highlighting potential Trojan activity that targets web browsers on client machines.
-  Updated-Date: '2026_12_04'
+  Summary: This rule detects communication with a command-and-control (C2) domain used by Gholoader malware in the TLS Server Name Indication (SNI) field. Specifically, the rule looks for the presence of the domain "api-v2.kukrascoltd.com" in the SNI field of TLS traffic that is established and heading towards external networks. Gholoader is associated with the SocGholish malware family, which is known for using compromised websites to deliver malicious payloads often connected to exploit kits. The detection is intended to help identify potential trojan activity involving client endpoints.
+  Updated-Date: '2026_12_07'
 '2072900':
   Created-Date: '2026_12_04'
   Custom-Edited: false
@@ -557486,6 +557486,54 @@
   Ruleset: ETOPEN
   Summary: This rule detects network connections where the TLS Server Name Indication (SNI) contains the domain name "kusmanin.fun". This domain is associated with the Lumma Stealer malware, which is a type of malicious software designed to steal sensitive information from infected systems. The rule monitors for established connections directed to a server and flags communications to the specified domain as it is indicative of command and control activities linked to Lumma Stealer. The detection relies on identifying the domain in the SNI field during TLS handshake processes.
   Updated-Date: '2026_12_04'
+'2072902':
+  Created-Date: '2026_12_07'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 4709c43bae3a065ac6c5654d5a5ba089
+  Ruleset: ETOPEN
+  Summary: This rule detects attempts to exploit a vulnerability in Django related to server-side file writing via RasterField assignment (CVE-2026-124827). It looks for HTTP POST requests containing specific patterns in the URI, request body, and HTTP headers, indicating a potential file write operation. The rule is triggered when these requests target URLs ending with "/add/" and include certain keywords, such as "csrfmiddlewaretoken", "driver", and "data", in conjunction with specific encoded characters and formatting. This indicates an attempt to write files on the server by exploiting a known security flaw in Django, potentially compromising the application's integrity and security.
+  Updated-Date: '2026_12_07'
+'2072903':
+  Created-Date: '2026_12_07'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: c52769d691f36df43253cc5d71db2405
+  Ruleset: ETOPEN
+  Summary: This rule detects an attempted information disclosure exploit targeting Citrix software, specifically associated with CVE-2020-8195. The exploit involves an HTTP POST request directed at the "/rapi/filedownload_default_signatures" URI. The request includes a header containing "x-nitro-" and a request body starting with "<clipermission". This pattern indicates an attempt to exploit a vulnerability that could allow unauthorized access or information disclosure through public-facing Citrix applications. The detection is crucial for maintaining the security of servers running Citrix software by identifying malicious attempts to access sensitive data.
+  Updated-Date: '2026_12_07'
+'2072904':
+  Created-Date: '2026_12_07'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: d16c26c84931e56e866e6bb7927621da
+  Ruleset: ETOPEN
+  Summary: This rule detects an attempt to configure the account during the installation process of a Drupal application, which is indicative of a potential exploitation attempt related to CVE-2026-136716. The rule is triggered by HTTP requests to a server that includes a specific URI, "/core/install.php," and examines the request body for particular content indicative of a form submission related to Drupal's installation configuration. It specifically looks for a POST request containing "form_id=install_configure_form" and other indicators within the request body that suggest account configuration during the installation phase. This activity aligns with an attack pattern targeting web applications for initial access by exploiting public-facing applications.
+  Updated-Date: '2026_12_07'
+'2072905':
+  Created-Date: '2026_12_07'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: c43af451f29fa1bb86efacdbe5696b0d
+  Ruleset: ETOPEN
+  Summary: This rule detects a DNS query for a specific domain associated with the TA569 threat actor using the Gholoader malware. The domain in question is "eu-line.mondelezpolskaproduction.com," which is likely involved in command-and-control (CnC) activities related to SocGholish malware. This rule targets potential trojan activity by matching DNS lookups to this known malicious domain and indicates a high confidence of malicious behavior due to the use of Gholoader, often utilized to establish footholds on compromised systems through exploit kits.
+  Updated-Date: '2026_12_07'
+'2072906':
+  Created-Date: '2026_12_07'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 7315479862f654725f0dfc4eddfec709
+  Ruleset: ETOPEN
+  Summary: This rule detects communication with a command and control (C2) domain used by the TA569 threat actor for Gholoader, which is a malware downloader. Specifically, it identifies traffic attempting to reach a domain associated with Mondelez Polska Production within a TLS Server Name Indication (SNI) field. This may indicate the presence of SocGholish, a type of exploit kit that uses compromised websites to distribute additional malicious payloads. The detection focus is on established connections from internal networks to external networks, signaling potential malware activity targeting client endpoints.
+  Updated-Date: '2026_12_07'
+'2072907':
+  Created-Date: '2026_12_07'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 3341f1bb2d93523ba5de72843df5838f
+  Ruleset: ETOPEN
+  Summary: This rule detects an attempt to exploit a vulnerability in vBulletin, specifically targeting the vBulletin2Shell Unauthenticated PHP Object Injection flaw (CVE-2026-137330). The rule triggers on HTTP POST requests directed towards the server, focusing on requests that include a URI with "/ajax/render/contententry_editor" and a request body containing the word "conversation." It uses a specific pattern to identify malicious payloads that attempt to inject PHP objects, leveraging the GuzzleHttp library. This exploit could allow attackers to gain unauthorized access or execute arbitrary code on a server running a vulnerable version of vBulletin.
+  Updated-Date: '2026_12_07'
 '2100110':
   Created-Date: '2024_08_07'
   Custom-Edited: false
