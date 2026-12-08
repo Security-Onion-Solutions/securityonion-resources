@@ -507322,10 +507322,10 @@
   Created-Date: '2026_01_09'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 35f570d53d28a1f1d9ea4680f1281436
+  Rule-Body-Hash: 40b1fcb82222f291ecefc75b980fa262
   Ruleset: ETOPEN
-  Summary: This rule detects a vulnerability exploitation attempt targeting Roundcube webmail servers, specifically attempting an XSS (Cross-Site Scripting) attack through SVG animate attributes (CVE-2024-37383). It looks for malicious SVG content in SMTP traffic directed to servers, attempting to execute JavaScript via carefully crafted attributes. The rule identifies patterns within the SVG content, such as "animate" and certain attribute structures, and checks for JavaScript URI encoding to indicate a potential exploitation effort against Roundcube.
-  Updated-Date: '2026_08_19'
+  Summary: This rule detects an exploit attempt targeting Roundcube Webmail servers vulnerable to a cross-site scripting (XSS) attack through SVG animate attributes, specifically related to CVE-2024-37383. It examines SMTP traffic destined for the server and identifies malicious requests containing SVG tags with specific animation attributes designed to execute JavaScript. This rule is intended to identify attempts to exploit a publicly facing Roundcube Mail server in order to gain unauthorized access or deliver malicious payloads.
+  Updated-Date: '2026_12_08'
 '2066623':
   Created-Date: '2026_01_09'
   Custom-Edited: false
@@ -553234,10 +553234,10 @@
   Created-Date: '2026_10_07'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 62506a7e9075dcae9095c58e0361d0c9
+  Rule-Body-Hash: 717a97c788404642d5d5427e0bf55cb2
   Ruleset: ETOPEN
-  Summary: This rule detects potential activity associated with the ContEXE Stealer malware by identifying HTTP POST requests to an external network, specifically targeting the URI path "/v1/backup/init" in the request. The rule looks for specific patterns in the request body, including the presence of machine and tag identifiers, which are indicative of tasking requests made by this malware. This malware is designed to collect and exfiltrate data from compromised systems and targets various Windows operating systems.
-  Updated-Date: '2026_10_07'
+  Summary: This rule detects network traffic indicative of a tasking request from the ContEXE Stealer malware, which is a threat targeting Windows systems, including various versions from XP to 11. The rule triggers on an HTTP POST request to the server path "/v1/backup/init" that contains specific JSON-like elements in the request body, notably the presence of "machine_id" and "tag". It utilizes specific MD5 hash references to identify this malicious activity, which aligns with known behaviors of data collection and exfiltration from infected client endpoints. The ContEXE Stealer is associated with activities that are categorized under data extraction tactics, as indicated by MITRE ATT&CK framework references.
+  Updated-Date: '2026_12_08'
 '2072371':
   Created-Date: '2026_10_07'
   Custom-Edited: false
@@ -556362,10 +556362,10 @@
   Created-Date: '2026_11_18'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 12ece29284a6ac4d62f33cebc499cb3f
+  Rule-Body-Hash: 009ce7638e41a9669637dd3aac11798f
   Ruleset: ETOPEN
-  Summary: This rule detects communication from a Command and Control (C2) check-in for the SocketflowRAT, a type of remote access trojan. It identifies an established TCP connection directed toward a client, where specific strings and sequences are present within the payload, indicative of the SocketflowRAT check-in protocol. These strings include JSON-like structures with keys such as "type", "__server_ready__", "ok", "true", and "protocol_version". This pattern is consistent with the behavior of SocketflowRAT, designed to establish and control compromised devices for malicious purposes.
-  Updated-Date: '2026_11_18'
+  Summary: This rule detects communication related to the SocketflowRAT, a type of Remote Access Trojan (RAT) used by attackers to control compromised systems. Specifically, it identifies a check-in from the command and control (CnC) server to the infected client. The detection is based on the presence of specific patterns and structured data within the TCP traffic coming from an external network to a home network, indicating activation or readiness of the RAT server.
+  Updated-Date: '2026_12_08'
 '2072762':
   Created-Date: '2026_11_18'
   Custom-Edited: false
@@ -557234,10 +557234,10 @@
   Created-Date: '2026_11_26'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: ec60fe8df7007c76ff5330b1a6de4e03
+  Rule-Body-Hash: 26421ff8c923d4f3ede1ebfd650a0ca6
   Ruleset: ETOPEN
-  Summary: This rule detects a DNS query associated with the Gholoader command and control (C2) traffic linked to the domain "us-beacon.globaltrading-fr.com". This activity is related to the SocGholish malware family, which typically targets web browsers on client endpoints. The rule is part of efforts to identify malicious activity involving the exploitation of compromised websites by the threat actor group tagged as TA569. The detection helps in identifying potential trojan activity on a network.
-  Updated-Date: '2026_11_26'
+  Summary: This rule detects DNS queries for the domain "us-beacon.globaltrading-fr.com" associated with the TA569 Gholoader command and control (C&C) activity. Gholoader is linked to the SocGholish malware family, which often uses compromised websites for malicious operations, specifically targeting web browsers and client endpoints. This detection is pertinent to identifying potential exploit kit usage and threats associated with such malware operations.
+  Updated-Date: '2026_12_08'
 '2072871':
   Created-Date: '2026_11_26'
   Custom-Edited: false
@@ -557250,10 +557250,10 @@
   Created-Date: '2026_11_26'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 0a72565594e9d0f65640f6ea73a72633
+  Rule-Body-Hash: 37821ddbad21e9ed60d1ae9ca054b8b0
   Ruleset: ETOPEN
-  Summary: This rule detects communication with the command and control (C&C) domain "rebound.digasfertilizerth.com" in the Server Name Indication (SNI) field of TLS traffic, associated with the TA569 Gholoader malware. This particular behavior signifies trojan activity related to the SocGholish malware family, which targets client endpoints by exploiting web browsers. The detection aims to identify potential threats from compromised websites linked to this exploit kit.
-  Updated-Date: '2026_11_26'
+  Summary: This rule detects communication with a command-and-control (C2) domain associated with the TA569 threat actor and Gholoader malware, specifically when the domain "rebound.digasfertilizerth.com" appears in the Server Name Indicator (SNI) field of a TLS connection. This activity is related to the SocGholish malware family, which is known for delivering malicious payloads often through compromised websites. The rule targets traffic from internal networks to external destinations, focusing on established connections to the server.
+  Updated-Date: '2026_12_08'
 '2072873':
   Created-Date: '2026_11_26'
   Custom-Edited: false
@@ -557426,10 +557426,10 @@
   Created-Date: '2026_12_04'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 304b7d6c729aad9e727d08631354da85
+  Rule-Body-Hash: 26e52023071d1c5a09783644b14b4024
   Ruleset: ETOPEN
-  Summary: This rule detects attempts to exploit an access control bypass vulnerability in Adobe ColdFusion, identified as CVE-2023-38205. It targets HTTP traffic directed at a server within the protected network. The rule specifically looks for requests to the "cfide/wizards/" directory that contain certain obfuscated patterns designed to bypass access controls. This behavior could enable unauthorized access to ColdFusion server functionality, indicating a web application attack aimed at exploiting a public-facing application for initial access.
-  Updated-Date: '2026_12_04'
+  Summary: This rule detects an attempted access control bypass vulnerability in Adobe ColdFusion, specifically identified as CVE-2023-38205. It targets HTTP traffic directed to a server that includes URIs with certain encoded or non-canonical path sequences leading to the "/cfide/wizards/" directory, followed by a ColdFusion Markup file (.cfcm). This pattern is indicative of an exploitation attempt against the ColdFusion application, potentially allowing unauthorized access or control.
+  Updated-Date: '2026_12_08'
 '2072895':
   Created-Date: '2026_12_04'
   Custom-Edited: false
@@ -557534,6 +557534,54 @@
   Ruleset: ETOPEN
   Summary: This rule detects an attempt to exploit a vulnerability in vBulletin, specifically targeting the vBulletin2Shell Unauthenticated PHP Object Injection flaw (CVE-2026-137330). The rule triggers on HTTP POST requests directed towards the server, focusing on requests that include a URI with "/ajax/render/contententry_editor" and a request body containing the word "conversation." It uses a specific pattern to identify malicious payloads that attempt to inject PHP objects, leveraging the GuzzleHttp library. This exploit could allow attackers to gain unauthorized access or execute arbitrary code on a server running a vulnerable version of vBulletin.
   Updated-Date: '2026_12_07'
+'2072908':
+  Created-Date: '2026_12_08'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 41705df60b92c1e22722cdb0ddafbfad
+  Ruleset: ETOPEN
+  Summary: This rule detects unauthorized multipart uploads to the Kubeflow Pipelines API, specifically targeting the endpoints under "/apis/v2beta1/pipelines/". It identifies HTTP POST requests where the content type is "multipart/form-data" but lacks a "namespace=" parameter, indicating potential exploitation of a vulnerability (CVE-2026-77596) that allows unauthenticated users to upload files. This activity could lead to administrative actions without proper authorization, posing a security risk to applications using the vulnerable version of the Kubeflow Pipelines API.
+  Updated-Date: '2026_12_08'
+'2072909':
+  Created-Date: '2026_12_08'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 48f110e651e2f8daa623d9924391d3ed
+  Ruleset: ETOPEN
+  Summary: This rule detects DNS lookup activity querying the domain "builaos.fun," which is associated with the Win32/Lumma Stealer malware. Lumma Stealer is known for stealing sensitive information from infected systems. The rule targets client endpoints to identify command and control (CnC) domains related to this malware, indicative of potential malicious activity or data exfiltration attempts leveraging DNS queries.
+  Updated-Date: '2026_12_08'
+'2072910':
+  Created-Date: '2026_12_08'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: cd5687133fecdd07a480a71ff4dbff93
+  Ruleset: ETOPEN
+  Summary: This rule detects traffic associated with the Lumma Stealer malware by identifying a specific domain, "builaos.fun," in the Server Name Indication (SNI) of TLS connections. It monitors established connections from internal networks to servers, focusing on potential command and control communication for this malware family. The detection is based on observing the presence of this domain in the TLS handshake, which is indicative of a high-confidence threat related to the Lumma Stealer's operations.
+  Updated-Date: '2026_12_08'
+'2072911':
+  Created-Date: '2026_12_08'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 6eecd6e9029663343509f4d695cc7c9f
+  Ruleset: ETOPEN
+  Summary: This rule detects an attempted exploitation of a vulnerability in JFrog Artifactory identified as CVE-2026-42018. The vulnerability allows an attacker to bypass authentication by utilizing a trailing slash in the URL, potentially leading to anonymous token disclosure. The detection specifically looks for HTTP POST requests directed to the "/access/api/v1/aws/token/" URI, ensuring that there are no authorization or cookie headers present. This indicates that an attacker might be trying to exploit this flaw to gain unauthorized access to resources on a server using JFrog Artifactory.
+  Updated-Date: '2026_12_08'
+'2072912':
+  Created-Date: '2026_12_08'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: c4aa3f19fad6911cf3218d75fbf092bb
+  Ruleset: ETOPEN
+  Summary: This rule detects DNS queries for the domain "artex.lol," which is associated with AI pentesting tools. The rule triggers when such a domain is queried, indicating potential reconnaissance or infrastructure acquisition activities that might be part of the resource development phase of cyber operations. The detection is part of efforts to monitor use of AI tools that could be involved in automated penetration testing activities.
+  Updated-Date: '2026_12_08'
+'2072913':
+  Created-Date: '2026_12_08'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 137733173726e45438234890326e9875
+  Ruleset: ETOPEN
+  Summary: This rule detects the presence of traffic to a domain associated with the AI Pentesting Tool by identifying the domain "artex.lol" in the TLS Server Name Indication (SNI) field of TLS connections. The rule monitors outgoing server traffic for established connections, flagging any communication targeting this specific domain, which is a known indicator of activity related to AI-driven penetration testing tools. This detection is tied to resource development activities as outlined by MITRE, specifically focusing on acquiring infrastructure.
+  Updated-Date: '2026_12_08'
 '2100110':
   Created-Date: '2024_08_07'
   Custom-Edited: false
