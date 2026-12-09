@@ -556410,10 +556410,10 @@
   Created-Date: '2026_11_18'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 8cf444b1aae26b43e54e0519832ffb6c
+  Rule-Body-Hash: 54fc4db606fefdd59701ef565cbd1d19
   Ruleset: ETOPEN
-  Summary: This rule detects network traffic indicative of SocketflowRAT malware, specifically by identifying a keepalive message from the server to the client. It searches for TCP traffic containing JSON-like data patterns, including the strings associated with a type indicator and a "pong" message wrapped in underscores, within the first 20 bytes of the payload. These characteristics suggest communication behavior typical for maintaining a connection used by the SocketflowRAT, a Remote Access Trojan known to target various Windows systems. The rule focuses on distinguishing established connections directed to client endpoints within the protected network.
-  Updated-Date: '2026_11_18'
+  Summary: This rule detects network traffic associated with the malware SocketflowRAT, specifically the keepalive communication from the server. It triggers on a TCP connection from an external network to a home network client during an established session. The detection relies on identifying a specific JSON structure containing the "type" field and a characteristic payload "__pong__" within the content, indicative of the trojan activity related to the SocketflowRAT malware. This malware affects Windows operating systems and is characterized as a Remote Access Trojan (RAT), which allows unauthorized access and control over a compromised computer.
+  Updated-Date: '2026_12_09'
 '2072768':
   Created-Date: '2026_11_18'
   Custom-Edited: false
@@ -557582,6 +557582,142 @@
   Ruleset: ETOPEN
   Summary: This rule detects the presence of traffic to a domain associated with the AI Pentesting Tool by identifying the domain "artex.lol" in the TLS Server Name Indication (SNI) field of TLS connections. The rule monitors outgoing server traffic for established connections, flagging any communication targeting this specific domain, which is a known indicator of activity related to AI-driven penetration testing tools. This detection is tied to resource development activities as outlined by MITRE, specifically focusing on acquiring infrastructure.
   Updated-Date: '2026_12_08'
+'2072914':
+  Created-Date: '2026_12_09'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 4a3106c425bc7352022e4c1d664f0cc6
+  Ruleset: ETOPEN
+  Summary: This rule detects an attempted path traversal vulnerability exploit targeting the WP Rocket plugin in WordPress, identified as CVE-2026-125812. The detection is triggered when a POST request is made to the "wp-admin/admin-ajax.php" URI, containing a body parameter "action=rocket_beacon" and a specific pattern related to "preload_fonts." The rule identifies malicious requests leveraging encoded URL sequences or direct URL paths attempting to exploit this vulnerability. WP Rocket is a popular caching and performance optimization plugin for WordPress sites, and the exploitation allows unauthorized access, potentially leading to remote code execution on the targeted server.
+  Updated-Date: '2026_12_09'
+'2072915':
+  Created-Date: '2026_12_09'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 02715774709a8c1d8986a0c43328d446
+  Ruleset: ETOPEN
+  Summary: This rule detects an authentication attempt using the SRP (Secure Remote Password) protocol in VMware vCenter environments, specifically targeting the vsphere.local domain. It monitors TCP traffic from any external network source to the internal network on port 389 to identify potentially unauthorized access attempts. This activity may indicate an attempted exploitation associated with VMware vCenter, and it's linked to a security concern documented in a referenced GitHub repository.
+  Updated-Date: '2026_12_09'
+'2072916':
+  Created-Date: '2026_12_09'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: ceed048a74ee19befef62d24f06b7793
+  Ruleset: ETOPEN
+  Summary: This rule detects a VMware LDAP BindResponse indicating invalid credentials in network traffic. It monitors traffic from a local network to external networks on TCP port 389, associated with LDAP services, specifically looking for responses that suggest an authentication failure within an established session. This activity is flagged for further analysis as it may indicate unauthorized access attempts or misconfiguration issues related to VMware services.
+  Updated-Date: '2026_12_09'
+'2072917':
+  Created-Date: '2026_12_09'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: c62280546705737e61565fc41768c52d
+  Ruleset: ETOPEN
+  Summary: This rule detects attempts to enumerate the VMware vCenter Admin Group following a failed Secure Remote Password (SRP) authentication. It is specifically looking for traffic directed to an LDAP port (389) within a network and identifies packets that are attempting to interact with the "cn=Administrators,cn=Builtin,dc=vsphere,dc=local" LDAP path. This activity is associated with exploitation of a known vulnerability, identified as CVE-2026-123903, which targets VMware products and has the potential to allow unauthorized access to administrative group details after authentication failure.
+  Updated-Date: '2026_12_09'
+'2072918':
+  Created-Date: '2026_12_09'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 0eeb6ece63791bb31488a8df7a0c06b8
+  Ruleset: ETOPEN
+  Summary: This rule detects an exploit attempt targeting VMware vCenter by identifying unauthorized user creation following a failed Secure Remote Password (SRP) authentication, associated with CVE-2026-123903. The detection is triggered when specific patterns in the network traffic are observed, indicating an attempt to access the directory containing user credentials on a vSphere local server. This rule monitors established TCP connections directed from external networks to internal networks on port 389, which is commonly used for LDAP services, and is configured to alert when conditions suggesting this malicious activity are met.
+  Updated-Date: '2026_12_09'
+'2072919':
+  Created-Date: '2026_12_09'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 6696e401c3425d6c7d5d052e5995c186
+  Ruleset: ETOPEN
+  Summary: This rule detects DNS queries to a known command-and-control domain associated with the TryNodeRAT malware, specifically targeting the ".get-main.link" domain. TryNodeRAT is a type of Remote Access Trojan (RAT) that attackers use to control infected systems remotely. The rule identifies this suspicious activity by analyzing DNS traffic and looking for domain queries matching the pattern of TryNodeRAT's communication infrastructure, indicating a potential compromise within a client endpoint.
+  Updated-Date: '2026_12_09'
+'2072920':
+  Created-Date: '2026_12_09'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 3fce66bc093109061fe0c5629a1a0816
+  Ruleset: ETOPEN
+  Summary: This rule detects DNS queries related to the TryNodeRAT malware, which is a Remote Access Trojan (RAT) known for enabling unauthorized access and control over infected systems. It specifically targets queries for domains ending with ".relayhost.stream," which are indicative of command and control (CnC) activity associated with TryNodeRAT. The rule applies to network traffic from any host within the specified network range.
+  Updated-Date: '2026_12_09'
+'2072921':
+  Created-Date: '2026_12_09'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 995a572c7fa40295a0b6d958600a3f80
+  Ruleset: ETOPEN
+  Summary: This rule detects potential communication with a command and control (C2) server associated with the TryNodeRAT malware by inspecting Transport Layer Security (TLS) Server Name Indication (SNI) fields that end with the domain ".get-main.link". TryNodeRAT is a remote access trojan that can compromise client endpoints, particularly those using Windows operating systems, facilitating unauthorized remote control and data exfiltration. The rule monitors established TLS connections to external networks for this specific domain pattern, which is indicative of malicious activity related to TryNodeRAT.
+  Updated-Date: '2026_12_09'
+'2072922':
+  Created-Date: '2026_12_09'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 0e0f7beda0ae5a07487ac5dc6eacbd03
+  Ruleset: ETOPEN
+  Summary: This rule detects attempts to communicate with a command and control (C2) domain associated with TryNodeRAT malware using the domain in the Server Name Indication (SNI) field of TLS traffic. TryNodeRAT is a type of Remote Access Trojan (RAT) that targets Windows operating systems, providing unauthorized remote control over the infected machines. The rule triggers when there is an established connection from an internal network to an external server where the TLS SNI matches a domain ending in ".relayhost.stream," indicating a possible attempt to connect to a TryNodeRAT C2 server.
+  Updated-Date: '2026_12_09'
+'2072923':
+  Created-Date: '2026_12_09'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: e1848656e81fe4f8d36e44aeea537b0a
+  Ruleset: ETOPEN
+  Summary: This rule detects the presence of a phishing landing page associated with the ConsentFixV3 toolkit by identifying specific JavaScript variables used in the toolkit's code, such as "successRedirectUrl," "apiBase," "initUrl," "pollUrl," and "trackUrl." These findings indicate an attempt to execute a phishing attack through a compromised website targeting client endpoints. The rule monitors established HTTP traffic flowing to the client and is designed to identify potential credential theft activities linked to this malware family.
+  Updated-Date: '2026_12_09'
+'2072924':
+  Created-Date: '2026_12_09'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: d059e308e6845e0a0343b7e829fa92fd
+  Ruleset: ETOPEN
+  Summary: This rule detects the presence of ConsentFixV3 phishing landing pages, which are designed to deceive users into giving away their credentials. It identifies specific content associated with this type of phishing attempt when being sent to a client over an established HTTP connection. The rule utilizes key content markers such as "btnContinue" and specific code instructions, indicative of ConsentFixV3, a toolkit known for credential theft. This malicious activity targets web browsers on client endpoints and is associated with initial access tactics in phishing attacks.
+  Updated-Date: '2026_12_09'
+'2072925':
+  Created-Date: '2026_12_09'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: fb9e87172e2e27bac5e5e86bbf462f17
+  Ruleset: ETOPEN
+  Summary: This rule detects traffic related to a phishing campaign involving a DeviceCode phising landing page targeting client endpoints. It specifically identifies and alerts on HTTP traffic containing the functions "initDeviceCode" and "trackEvent" followed by specific patterns, suggesting an attempt to engage in credential theft via compromised websites. The rule leverages known signatures associated with the DeviceCode malware family, and it is connected to an analysis of this phishing toolkit as referenced by Push Security. The detection is focused on established connections directed to clients, aiming to spot initial access techniques utilized by attackers.
+  Updated-Date: '2026_12_09'
+'2072926':
+  Created-Date: '2026_12_09'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 2cafd819bf77ad90cb492cb001cc6031
+  Ruleset: ETOPEN
+  Summary: This rule detects HTTP traffic from a client within the monitored network to an external network that includes the specific User-Agent string "scopeweaver" in the HTTP request. The User-Agent "scopeweaver" is associated with the ARTEX malware, which is part of a framework used in agentic attack scenarios. This detection is relevant for tracking command and control activities, as identified by MITRE techniques for application layer protocols within the command and control tactic.
+  Updated-Date: '2026_12_09'
+'2072927':
+  Created-Date: '2026_12_09'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: c2161256c75a3276eeda2e3137dce6c7
+  Ruleset: ETOPEN
+  Summary: This rule detects outbound HTTP traffic from an internal network to an external network using the "spa-api-recon" user-agent indicating potential communication from malware identified as ARTEX. The activity is associated with a command and control tactic using application layer protocols, suggesting possible malicious behavior linked to the ARTEX malware framework.
+  Updated-Date: '2026_12_09'
+'2072928':
+  Created-Date: '2026_12_09'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 8164c8a2f7b583e0870c84930578a98d
+  Ruleset: ETOPEN
+  Summary: This rule detects outbound HTTP traffic where the User-Agent header contains the string "Mozilla/5.0 (Artex)", associated with the ARTEX malware. The rule specifically identifies HTTP requests being sent from an internal network to an external network, indicating potential communication attempts by ARTEX-infected systems with command and control servers. ARTEX is referenced in several security analysis reports, indicating that it is a tool associated with AI-driven attacks, as noted in publicly available threat intelligence resources.
+  Updated-Date: '2026_12_09'
+'2072929':
+  Created-Date: '2026_12_09'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 25c733a990033b1d7205a84ed973e82e
+  Ruleset: ETOPEN
+  Summary: This rule detects network traffic where the HTTP User-Agent header contains the substring "artex," which is associated with the ARTEX framework. ARTEX is known for its presence in scenarios involving AI-driven attacks, where it is used for activities related to command and control communications. The detection is aimed at identifying potential malicious use of application layer protocols, highlighting situations where a client endpoint could be involved in such communications.
+  Updated-Date: '2026_12_09'
+'2072930':
+  Created-Date: '2026_12_09'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 9ea03fbc62e63ba17d42471d05f3c001
+  Ruleset: ETOPEN
+  Summary: This rule detects outbound HTTP traffic from the home network to any external network that contains a User-Agent string starting with "artexverify/", which is associated with ARTEX malware. ARTEX is identified as a notable threat targeting client endpoints with characteristics related to command and control activities. The rule is triggered when this specific User-Agent is found in HTTP requests, indicating potential AI-driven attacks or penetration testing activities that leverage the ARTEX toolset. This detection aids in identifying suspicious outbound communications that align with known patterns of malware behavior.
+  Updated-Date: '2026_12_09'
 '2100110':
   Created-Date: '2024_08_07'
   Custom-Edited: false
