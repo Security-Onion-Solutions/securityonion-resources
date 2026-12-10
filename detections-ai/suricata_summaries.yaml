@@ -557522,10 +557522,10 @@
   Created-Date: '2026_12_07'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 7315479862f654725f0dfc4eddfec709
+  Rule-Body-Hash: 4eb47505d71b2422984eb3d4da6ebed1
   Ruleset: ETOPEN
-  Summary: This rule detects communication with a command and control (C2) domain used by the TA569 threat actor for Gholoader, which is a malware downloader. Specifically, it identifies traffic attempting to reach a domain associated with Mondelez Polska Production within a TLS Server Name Indication (SNI) field. This may indicate the presence of SocGholish, a type of exploit kit that uses compromised websites to distribute additional malicious payloads. The detection focus is on established connections from internal networks to external networks, signaling potential malware activity targeting client endpoints.
-  Updated-Date: '2026_12_07'
+  Summary: This rule detects communication to a command and control (CnC) domain associated with the TA569 Gholoader malware in a TLS Server Name Indication (SNI) field. It specifically targets traffic where the TLS SNI contains "eu-line.mondelezpolskaproduction.com", indicating potential malicious activity related to the SocGholish malware family. This rule is relevant for identifying potential compromises or infections on client endpoints when a connection is being established to a potentially malicious server.
+  Updated-Date: '2026_12_10'
 '2072907':
   Created-Date: '2026_12_07'
   Custom-Edited: false
@@ -557578,10 +557578,10 @@
   Created-Date: '2026_12_08'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 137733173726e45438234890326e9875
+  Rule-Body-Hash: cf544d1a66f5551c1068aba9c86d7224
   Ruleset: ETOPEN
-  Summary: This rule detects the presence of traffic to a domain associated with the AI Pentesting Tool by identifying the domain "artex.lol" in the TLS Server Name Indication (SNI) field of TLS connections. The rule monitors outgoing server traffic for established connections, flagging any communication targeting this specific domain, which is a known indicator of activity related to AI-driven penetration testing tools. This detection is tied to resource development activities as outlined by MITRE, specifically focusing on acquiring infrastructure.
-  Updated-Date: '2026_12_08'
+  Summary: This rule detects network traffic indicating the use of an AI pentesting tool associated with the domain "artex.lol" in the TLS Server Name Indication (SNI) field during established connections to external networks. This observation suggests the potential use of automated security testing or reconnaissance tools, which leverage artificial intelligence for cybersecurity assessments or exploitation. The detection focuses on spotting specific domain usage in encrypted web traffic, typically signaling resource development techniques as part of infrastructure acquisition activities.
+  Updated-Date: '2026_12_10'
 '2072914':
   Created-Date: '2026_12_09'
   Custom-Edited: false
@@ -557626,26 +557626,26 @@
   Created-Date: '2026_12_09'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 6696e401c3425d6c7d5d052e5995c186
+  Rule-Body-Hash: bf2d6808f5a7b7c51b8892231007ea24
   Ruleset: ETOPEN
-  Summary: This rule detects DNS queries to a known command-and-control domain associated with the TryNodeRAT malware, specifically targeting the ".get-main.link" domain. TryNodeRAT is a type of Remote Access Trojan (RAT) that attackers use to control infected systems remotely. The rule identifies this suspicious activity by analyzing DNS traffic and looking for domain queries matching the pattern of TryNodeRAT's communication infrastructure, indicating a potential compromise within a client endpoint.
-  Updated-Date: '2026_12_09'
+  Summary: This rule detects DNS queries from potential malware infections related to TryNodeRAT, specifically when a domain lookup is made for ".get-main.link." TryNodeRAT is a type of Remote Access Trojan (RAT) that allows attackers to control infected client endpoints. This detection is crucial for identifying communication with command-and-control (C2) servers, which can facilitate unauthorized remote control and data exfiltration from compromised systems.
+  Updated-Date: '2026_12_10'
 '2072920':
   Created-Date: '2026_12_09'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 3fce66bc093109061fe0c5629a1a0816
+  Rule-Body-Hash: 8aec63da1560bc6118aea56cd9e789d9
   Ruleset: ETOPEN
-  Summary: This rule detects DNS queries related to the TryNodeRAT malware, which is a Remote Access Trojan (RAT) known for enabling unauthorized access and control over infected systems. It specifically targets queries for domains ending with ".relayhost.stream," which are indicative of command and control (CnC) activity associated with TryNodeRAT. The rule applies to network traffic from any host within the specified network range.
-  Updated-Date: '2026_12_09'
+  Summary: This rule detects DNS queries for the domain ".relayhost.stream", associated with command and control (C&C) activity of the TryNodeRAT malware. TryNodeRAT is a Remote Access Trojan (RAT) used to compromise Windows client endpoints, allowing attackers to control infected systems remotely. The rule targets DNS traffic from internal networks to identify attempts to resolve this C&C domain, indicative of potential TryNodeRAT infections within the network.
+  Updated-Date: '2026_12_10'
 '2072921':
   Created-Date: '2026_12_09'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 995a572c7fa40295a0b6d958600a3f80
+  Rule-Body-Hash: 8b3d64259b3b250a95d5bb1bf9bb4d3b
   Ruleset: ETOPEN
-  Summary: This rule detects potential communication with a command and control (C2) server associated with the TryNodeRAT malware by inspecting Transport Layer Security (TLS) Server Name Indication (SNI) fields that end with the domain ".get-main.link". TryNodeRAT is a remote access trojan that can compromise client endpoints, particularly those using Windows operating systems, facilitating unauthorized remote control and data exfiltration. The rule monitors established TLS connections to external networks for this specific domain pattern, which is indicative of malicious activity related to TryNodeRAT.
-  Updated-Date: '2026_12_09'
+  Summary: "This rule detects communication attempts with a command-and-control (C2) server associated with the TryNodeRAT malware by identifying the use of a specific domain (\"get-main.link\") within the Server Name Indication (SNI) during a TLS handshake. TryNodeRAT is a Remote Access Trojan (RAT) that allows attackers to remotely control an infected system. The rule\u2019s trigger relies on a connection where traffic is directed to a server, with a specific focus on outbound communications from a client endpoint running various Windows operating systems."
+  Updated-Date: '2026_12_10'
 '2072922':
   Created-Date: '2026_12_09'
   Custom-Edited: false
@@ -557718,6 +557718,150 @@
   Ruleset: ETOPEN
   Summary: This rule detects outbound HTTP traffic from the home network to any external network that contains a User-Agent string starting with "artexverify/", which is associated with ARTEX malware. ARTEX is identified as a notable threat targeting client endpoints with characteristics related to command and control activities. The rule is triggered when this specific User-Agent is found in HTTP requests, indicating potential AI-driven attacks or penetration testing activities that leverage the ARTEX toolset. This detection aids in identifying suspicious outbound communications that align with known patterns of malware behavior.
   Updated-Date: '2026_12_09'
+'2072931':
+  Created-Date: '2026_12_10'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: de9994ee0363cf2e040738950606a0e2
+  Ruleset: ETOPEN
+  Summary: This rule detects an attempted exploitation of a remote code execution vulnerability in Microsoft IIS servers running ASP.NET, specifically related to CVE-2026-142748. The attack involves malicious HTTP requests aimed at executing arbitrary code on the server. The rule identifies suspicious patterns in the URI of HTTP requests, including certain character sequences and encoded values indicative of an exploit attempt. The vulnerability is part of NemesIIS, which could allow an attacker to gain unauthorized access or control over the affected server.
+  Updated-Date: '2026_12_10'
+'2072932':
+  Created-Date: '2026_12_10'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 5c8908849344c330984743989d7c9c6a
+  Ruleset: ETOPEN
+  Summary: This rule detects an attempt to exploit a remote code execution vulnerability in Microsoft IIS ASP.NET, specifically targeting a known issue referenced as CVE-2026-142748. It monitors established HTTP connections directed to the server and examines the URI for patterns consistent with the NemesIIS exploit. The rule triggers when it identifies obfuscated sequences in the URL path likely being used to execute unauthorized code, thus allowing attackers to gain administrative privileges on affected Microsoft IIS servers.
+  Updated-Date: '2026_12_10'
+'2072933':
+  Created-Date: '2026_12_10'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: f22ebe4f20f347079f45b933ee0ce5b8
+  Ruleset: ETOPEN
+  Summary: This rule detects an attempted path traversal exploit targeting Microsoft IIS ASP.NET servers. It specifically aims to identify requests that leverage a vulnerability (CVE-2026-142748) to bypass directory restrictions on a server. The request pattern involves certain obfuscated characters like "." and "/" presented in encoded forms, indicative of a path traversal attempt. By monitoring HTTP requests sent to the server, the rule looks for malicious patterns in the URI path that may be used to exploit the vulnerability.
+  Updated-Date: '2026_12_10'
+'2072934':
+  Created-Date: '2026_12_10'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: ab7837d6fdfc7464c2a6f346ad07751e
+  Ruleset: ETOPEN
+  Summary: This rule detects an exploitation attempt targeting Microsoft IIS servers running ASP.NET, specifically focusing on a path traversal vulnerability identified as CVE-2026-142748. It inspects HTTP traffic directed to servers and identifies attempts to exploit improper path handling. The rule looks for URI patterns indicative of path traversal techniques commonly used for accessing unauthorized directories or files, which could lead to unauthorized access or control over the server. This attack represents an initial access attempt on a public-facing application, aiming to exploit security weaknesses in Microsoft's web server environment.
+  Updated-Date: '2026_12_10'
+'2072935':
+  Created-Date: '2026_12_10'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 68939651dcee5c48afd9379095d628e3
+  Ruleset: ETOPEN
+  Summary: This rule detects attempts to exploit a known vulnerability in Microsoft IIS's ASP.NET cookieless session system. The attack is identified when a specific pattern is found in the URI of HTTP traffic sent from an external network to servers within the protected network. The URI must start with "/(X(", followed by characters ending in a double closing parenthesis and a forward slash. This pattern is indicative of an attempt to manipulate ASP.NET session tokens, potentially as part of an initial access tactic targeting publicly accessible applications.
+  Updated-Date: '2026_12_10'
+'2072936':
+  Created-Date: '2026_12_10'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 00f6aef41f0bb86fea0ba8f347802812
+  Ruleset: ETOPEN
+  Summary: This rule detects HTTP traffic directed towards a server indicating the presence of a Microsoft IIS ASP.NET cookieless session token. It inspects established connections to the server for requests where the URI starts with a specific pattern indicative of ASP.NET's session token format. This can reveal unauthorized access attempts or server vulnerabilities related to public-facing applications running on Microsoft IIS servers.
+  Updated-Date: '2026_12_10'
+'2072937':
+  Created-Date: '2026_12_10'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 1914d07d859587511186a4b335e42e1b
+  Ruleset: ETOPEN
+  Summary: This rule detects HTTP requests targeting Microsoft IIS servers that contain a specific pattern in the URI, indicating an attempt to exploit ASP.NET VB.NET static constructors through the use of "Shared Sub New" declarations. The presence of this pattern may suggest potentially suspicious activity aimed at exploiting publicly accessible applications. The detection focuses on identifying specific keywords in the HTTP URI, "Shared", "Sub", and "New", that are close to each other, using regular expressions to check for encoded variations.
+  Updated-Date: '2026_12_10'
+'2072938':
+  Created-Date: '2026_12_10'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 3079f7ad12c2c0b6e4a7d3a9a702e0b3
+  Ruleset: ETOPEN
+  Summary: This rule detects attempts to exploit a path traversal vulnerability in Microsoft IIS through ASP.NET, specifically targeting the "Windows\WinSxS" directory via HTTP URIs. The detection focuses on identifying patterns indicative of directory traversal attacks that attempt to bypass normal access controls to reach sensitive directories within a server's filesystem, using various encoded representations of directory traversal sequences. These types of attacks can exploit public-facing applications to gain unauthorized access, affecting systems using Microsoft IIS.
+  Updated-Date: '2026_12_10'
+'2072939':
+  Created-Date: '2026_12_10'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 1fb516b5edf897b07975aa50748e0428
+  Ruleset: ETOPEN
+  Summary: This rule detects an HTTP POST request sent from an internal network to an external network, indicative of malicious activity associated with the SpecterBroker malware. The traffic must already be part of an established connection to trigger the alert. The request includes specific JSON-formatted data fields, such as target, extraction_time, working_directory, and tokens_skipped_expired, with the presence of a key indicating possession of an office master token. These characteristics suggest data exfiltration involving a victim's report, linking this behavior to the SpecterBroker malware family, known for exploitation and system information discovery tactics.
+  Updated-Date: '2026_12_10'
+'2072940':
+  Created-Date: '2026_12_10'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 00f0da7b25cc975e9c5810db164f4d85
+  Ruleset: ETOPEN
+  Summary: This rule detects the exfiltration of victim data by the SpecterBroker malware during a POST request to an external server. The rule triggers when specific identifiers, such as "extraction_method," "target_computer," "tokens," and "tenant_id," are found in the HTTP request body, indicating the transmission of sensitive information about a target computer. SpecterBroker is known for compromising systems and collecting system information for malicious purposes. The activity is linked to discovery tactics as described in the MITRE ATT&CK framework.
+  Updated-Date: '2026_12_10'
+'2072941':
+  Created-Date: '2026_12_10'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 73ccc34a92f9aea85b7f9753c115271f
+  Ruleset: ETOPEN
+  Summary: This rule detects an inbound HTTP request potentially targeting Microsoft IIS web servers involving the "Web Config Short Name" vulnerability. The request indicates an attempt to access files using short filename notation, which may be part of an attack method leveraging directory listing exposure. The rule triggers on HTTP GET requests with a specific URI pattern that suggests directory traversal or probing for sensitive configuration files on IIS servers.
+  Updated-Date: '2026_12_10'
+'2072942':
+  Created-Date: '2026_12_10'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 4da49e2de2c0ee6142e94e9044a1d130
+  Ruleset: ETOPEN
+  Summary: 'This rule detects HTTP/2 requests that contain an unbounded range header, a pattern that may indicate an attempt to exploit vulnerabilities related to handling of range headers. This specific pattern has relevance to the IIS (Internet Information Services) server vulnerability known as IIS2Bleed, which involves improper processing of such range headers and can lead to issues like information disclosure or server instability. The rule triggers on established HTTP/2 connections directed towards the server from external networks, searching for the ''Range: bytes='' header format indicating potential malicious activity.'
+  Updated-Date: '2026_12_10'
+'2072943':
+  Created-Date: '2026_12_10'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: e0c3a452a0d097adb9a33d1270e77bf6
+  Ruleset: ETOPEN
+  Summary: This rule detects HTTP/2 requests sent to internal networks or specific HTTP servers that include a multi-range header. The presence of this header typically indicates a range request that specifies byte ranges within a file, which can potentially be leveraged for certain attack strategies, such as attempts to exploit server vulnerabilities. The rule is designed to identify suspicious activity related to this type of request, as it may pertain to attempts to exploit related vulnerabilities.
+  Updated-Date: '2026_12_10'
+'2072944':
+  Created-Date: '2026_12_10'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 3fc96f6ed467aacdaf3c2701bf9e983a
+  Ruleset: ETOPEN
+  Summary: This rule detects HTTP response headers indicative of ARTEX malware communication, specifically by identifying the presence of a response header containing "x-artex". It is configured to monitor established connections directed to a client within a protected network, emphasizing the likelihood of command-and-control activity through application-layer protocols.
+  Updated-Date: '2026_12_10'
+'2072945':
+  Created-Date: '2026_12_10'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: f366a7a3161ba2619590263e8c23d42f
+  Ruleset: ETOPEN
+  Summary: This rule detects HTTP responses that contain an "www-authenticate:" header with the presence of the term "artex," indicating potential command-and-control activity related to the ARTEX malware. This is identified in traffic flowing to a client system, suggesting that a server might be attempting to engage in unauthorized or suspicious communication with the network, possibly leveraging application layer protocols for malicious purposes.
+  Updated-Date: '2026_12_10'
+'2072946':
+  Created-Date: '2026_12_10'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 0dfba9755c99ab2b24aba406984f86f6
+  Ruleset: ETOPEN
+  Summary: 'This rule detects an HTTP response header from a server indicating a potential connection to ARTEX malware''s command-and-control infrastructure. It identifies responses containing the header "x-origin-served: artex" and signifies traffic likely tied to the ARTEX malware. The rule operates on established connections targeting client endpoints to spot command-and-control activities using application layer protocols.'
+  Updated-Date: '2026_12_10'
+'2072947':
+  Created-Date: '2026_12_10'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: ebf509ad4f9fa1ea58ec1240f6abbe0c
+  Ruleset: ETOPEN
+  Summary: 'This rule detects network activity indicative of the ARTEX malware by identifying an HTTP response header containing the marker "x-marker: artex." This activity suggests the use of a command-and-control protocol where the malware communicates with external servers to receive commands or exfiltrate data. ARTEX is associated with potential malicious behaviors that can compromise client endpoints within the network.'
+  Updated-Date: '2026_12_10'
+'2072948':
+  Created-Date: '2026_12_10'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 8955e8d7325ff5d4c02bf83d2556697c
+  Ruleset: ETOPEN
+  Summary: This rule detects an HTTP response that includes the header "artex_gate", which is associated with ARTEX malware. ARTEX is known for utilizing the HTTP protocol for command-and-control communication. The rule triggers on HTTP traffic coming from an external network to the home network when the specified cookie is present in the response headers, indicating potential malicious activity involving ARTEX.
+  Updated-Date: '2026_12_10'
 '2100110':
   Created-Date: '2024_08_07'
   Custom-Edited: false
