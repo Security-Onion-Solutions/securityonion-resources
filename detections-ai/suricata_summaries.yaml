@@ -349666,10 +349666,10 @@
   Created-Date: '2024_08_06'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: cc37e0997273bcbc8f45bb576fa31b44
+  Rule-Body-Hash: cf6e7f6f62f20563f68eadbff58a6bd3
   Ruleset: ETOPEN
-  Summary: This rule detects the keepalive response from the NanoCore Remote Access Trojan (RAT), specifically its version 3, when it is communicating from an external network to a home network. The detection occurs when a TCP connection is established and the data size is exactly 12 bytes. The initial 4 bytes of the response should match a specific sequence, while the following 4 bytes should not match another specific sequence. The rule is triggered when this pattern occurs frequently, tracking based on source IP address with defined thresholds, suggesting potential malicious activity. NanoCore RAT is known for enabling unauthorized remote access and control over infected systems, posing significant threats to client endpoints.
-  Updated-Date: '2025_08_21'
+  Summary: This rule detects network traffic associated with the NanoCore Remote Access Trojan (RAT), specifically a keepalive response being sent to the client. The traffic is captured when it originates from external networks and targets the internal network over an established TCP connection. It uses flowbits to identify related NanoCore activities and checks for specific packet content patterns and size. The rule is tuned to identify multiple occurrences within a defined time frame, helping to ensure accurate detection. NanoCore RAT is a type of malicious software that provides attackers remote control over infected systems.
+  Updated-Date: '2026_12_11'
 '2046912':
   Created-Date: '2024_08_07'
   Custom-Edited: false
@@ -492722,10 +492722,10 @@
   Created-Date: '2025_09_19'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 1d6e24e725b37c58e4a6395df5f415ca
+  Rule-Body-Hash: efe54132ea6a815d610b6b8dc9554a81
   Ruleset: ETOPEN
-  Summary: This rule detects an attempted command injection vulnerability in D-Link devices using SSDP (Simple Service Discovery Protocol) with specific exploitation techniques associated with CVE-2025-10629 and CVE-2026-3485. The attack involves crafting an "M-SEARCH" request sent over UDP to port 1900, typically targeting the network's home infrastructure with potentially harmful payloads concealed within the "ST" header. This exploit aims to gain unauthorized administrative access by inserting special characters through a command injection in networked D-Link equipment.
-  Updated-Date: '2026_03_11'
+  Summary: This rule detects an attempted command injection vulnerability in D-Link devices through the Simple Service Discovery Protocol (SSDP). The exploit targets specific software by injecting commands via manipulated "ST" headers in M-SEARCH requests over UDP, aiming to gain unauthorized access or control of the networking equipment. The alert specifically triggers on patterns indicating usage of special characters such as semicolons or shell operators that can facilitate execution of unexpected commands, corresponding to CVE-2025-10629 and CVE-2026-3485.
+  Updated-Date: '2026_12_11'
 '2064798':
   Created-Date: '2025_09_19'
   Custom-Edited: false
