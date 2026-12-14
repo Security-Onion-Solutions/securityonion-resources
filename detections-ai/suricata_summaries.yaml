@@ -557570,10 +557570,10 @@
   Created-Date: '2026_12_08'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: c4aa3f19fad6911cf3218d75fbf092bb
+  Rule-Body-Hash: 7d32a8ba3eab960d717c3d83363248b3
   Ruleset: ETOPEN
-  Summary: This rule detects DNS queries for the domain "artex.lol," which is associated with AI pentesting tools. The rule triggers when such a domain is queried, indicating potential reconnaissance or infrastructure acquisition activities that might be part of the resource development phase of cyber operations. The detection is part of efforts to monitor use of AI tools that could be involved in automated penetration testing activities.
-  Updated-Date: '2026_12_08'
+  Summary: This rule detects DNS queries related to the artificial intelligence pen-testing tool associated with the domain "artex.lol". It is designed to identify instances where this specific domain appears in DNS lookups, indicating potential use of AI-driven penetration testing activities. The rule aims to monitor for such query patterns to highlight potential reconnaissance or infrastructure acquisition efforts as outlined in cybersecurity tactics.
+  Updated-Date: '2026_12_14'
 '2072913':
   Created-Date: '2026_12_08'
   Custom-Edited: false
@@ -557862,6 +557862,22 @@
   Ruleset: ETOPEN
   Summary: This rule detects an HTTP response that includes the header "artex_gate", which is associated with ARTEX malware. ARTEX is known for utilizing the HTTP protocol for command-and-control communication. The rule triggers on HTTP traffic coming from an external network to the home network when the specified cookie is present in the response headers, indicating potential malicious activity involving ARTEX.
   Updated-Date: '2026_12_10'
+'2072949':
+  Created-Date: '2026_12_14'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 2e3d34996a49ee0d78ad5a2b11f758a3
+  Ruleset: ETOPEN
+  Summary: This rule detects DNS queries made to the dynamic DNS domain "dtdns.org", which can be indicative of abuse services being used for malicious purposes. Dynamic DNS services are often utilized by attackers to obscure the true location of their command-and-control servers or to quickly change the IP addresses associated with their malicious infrastructure. Such activity may represent a potential security risk or unwanted behavior within a network.
+  Updated-Date: '2026_12_14'
+'2072950':
+  Created-Date: '2026_12_14'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 3019a7f14adcdaec0ba3e06ee131de3c
+  Ruleset: ETOPEN
+  Summary: This rule detects the use of a dynamic DNS domain, specifically targeting ".dtdns.org" in the Server Name Indication (SNI) field of TLS traffic. This activity is flagged when a connection is established from inside the network to an external network, indicating potential misuse of dynamic DNS services.
+  Updated-Date: '2026_12_14'
 '2100110':
   Created-Date: '2024_08_07'
   Custom-Edited: false
