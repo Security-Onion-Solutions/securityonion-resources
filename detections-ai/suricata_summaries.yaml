@@ -71626,10 +71626,10 @@
   Created-Date: '2024_08_07'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 0aa532632811632698d72311f38f6237
+  Rule-Body-Hash: a1baa741b84583e28b9d09a6f0206e8e
   Ruleset: ETOPEN
-  Summary: This rule detects HTTP traffic from an internal network to an external network that uses the "kav" string at the beginning of the User-Agent field. This behavior is associated with the IMDDOS botnet, a type of malicious botnet used for distributed denial-of-service (DDoS) attacks. The rule identifies network activity indicative of trojan activity related to this botnet.
-  Updated-Date: '2024_12_17'
+  Summary: This rule detects HTTP traffic originating from a potential IMDDOS botnet infection based on the presence of the User-Agent string "kav". It targets communications established to a server and aims to identify devices participating in the botnet by using specific user-agent patterns. The rule uses a specified regular expression to ensure the user-agent content begins appropriately, helping to flag suspicious activity linked to the IMDDOS malware, which is known for facilitating distributed denial-of-service (DDoS) attacks.
+  Updated-Date: '2026_12_15'
 '2011483':
   Created-Date: '2024_08_07'
   Custom-Edited: false
@@ -77002,10 +77002,10 @@
   Created-Date: '2024_08_06'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 2ad58022c5528761b8e162a4aabeee61
+  Rule-Body-Hash: a9ec745204b430d6b860314ca6578d1e
   Ruleset: ETOPEN
-  Summary: This rule detects network traffic involving a User-Agent header indicating "Asterisk PBX" over UDP on port 5060, which is indicative of a modified version of the Sipvicious tool being used. Sipvicious is typically employed for scanning and reconnaissance activities on SIP-based VoIP systems. The rule limits alerts to one per source within a 60-second window to minimize noise from potential scanning activities.
-  Updated-Date: '2024_12_17'
+  Summary: This rule detects a modified version of the Sipvicious tool that targets Asterisk PBX systems by inspecting User-Agent headers in UDP traffic on port 5060. Sipvicious is known for performing reconnaissance and scanning activities on VoIP networks. The rule triggers an alert when it identifies the specific User-Agent string pattern associated with Asterisk PBX in SIP communications, signaling a potential scanning or probing attempt against the VoIP infrastructure. The detection is rate-limited to once per minute to manage alert volumes from the same source.
+  Updated-Date: '2026_12_15'
 '2012297':
   Created-Date: '2024_08_07'
   Custom-Edited: false
@@ -557458,10 +557458,10 @@
   Created-Date: '2026_12_04'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 68792480bc19f6231d1e77d0f4305398
+  Rule-Body-Hash: d5270c434fa4e87a87e685a1a03f0bdc
   Ruleset: ETOPEN
-  Summary: This rule detects DNS queries for the command and control (C&C) domain "api-v2.kukrascoltd.com" associated with the TA569 Gholoader malware family, which is part of the SocGholish exploit kit. It targets client endpoints through web browsers and indicates potential trojan activity by detecting attempts to resolve this domain in DNS lookups.
-  Updated-Date: '2026_12_04'
+  Summary: This rule detects DNS queries for the domain "api-v2.kukrascoltd.com," which is associated with command and control activity by the TA569 threat group and the Gholoader malware. Gholoader, part of the SocGholish malware family, is known for delivering additional malicious payloads to compromised systems. The rule is designed to identify potential trojan activity by monitoring DNS lookups for this specific domain, which indicates possible exploitation attempts linked to the distribution of malicious content through compromised websites.
+  Updated-Date: '2026_12_15'
 '2072899':
   Created-Date: '2026_12_04'
   Custom-Edited: false
@@ -557514,10 +557514,10 @@
   Created-Date: '2026_12_07'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: c43af451f29fa1bb86efacdbe5696b0d
+  Rule-Body-Hash: f7a76e74d95b02c0aa604628b48a0ae4
   Ruleset: ETOPEN
-  Summary: This rule detects a DNS query for a specific domain associated with the TA569 threat actor using the Gholoader malware. The domain in question is "eu-line.mondelezpolskaproduction.com," which is likely involved in command-and-control (CnC) activities related to SocGholish malware. This rule targets potential trojan activity by matching DNS lookups to this known malicious domain and indicates a high confidence of malicious behavior due to the use of Gholoader, often utilized to establish footholds on compromised systems through exploit kits.
-  Updated-Date: '2026_12_07'
+  Summary: This rule detects a DNS query for a command and control (C2) domain associated with the TA569 group and the Gholoader malware within network traffic. It targets DNS lookups for the specific domain "eu-line.mondelezpolskaproduction.com," which is linked to malicious activity aimed at client endpoints. The rule is designed to identify trojan-related activities in web browsers, with the attack being part of broader exploitation by the SocGholish malware family, indicating potentially compromised websites. The detection aims to signal potential exploitation attempts that involve deploying malicious payloads onto affected systems.
+  Updated-Date: '2026_12_15'
 '2072906':
   Created-Date: '2026_12_07'
   Custom-Edited: false
@@ -557722,34 +557722,34 @@
   Created-Date: '2026_12_10'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: de9994ee0363cf2e040738950606a0e2
+  Rule-Body-Hash: 21980c9402fdf2d66936b60b0ce64e91
   Ruleset: ETOPEN
-  Summary: This rule detects an attempted exploitation of a remote code execution vulnerability in Microsoft IIS servers running ASP.NET, specifically related to CVE-2026-142748. The attack involves malicious HTTP requests aimed at executing arbitrary code on the server. The rule identifies suspicious patterns in the URI of HTTP requests, including certain character sequences and encoded values indicative of an exploit attempt. The vulnerability is part of NemesIIS, which could allow an attacker to gain unauthorized access or control over the affected server.
-  Updated-Date: '2026_12_10'
+  Summary: This rule detects an exploit attempt targeting Microsoft's IIS ASP.NET, specifically looking for a remote code execution vulnerability identified as CVE-2026-142748. It triggers on HTTP traffic where a particular URI structure is used to exploit the vulnerability. The detection relies on identifying obfuscated URI and encoding patterns commonly associated with attempts to execute code remotely on a server running Microsoft IIS ASP.NET. This attack utilizes specific encoded payloads to bypass security measures and gain unauthorized access, representing a threat to servers by facilitating an initial access vector through exploiting public-facing applications.
+  Updated-Date: '2026_12_15'
 '2072932':
   Created-Date: '2026_12_10'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 5c8908849344c330984743989d7c9c6a
+  Rule-Body-Hash: e13945e32ca8fa09b2af68c97d39ed67
   Ruleset: ETOPEN
-  Summary: This rule detects an attempt to exploit a remote code execution vulnerability in Microsoft IIS ASP.NET, specifically targeting a known issue referenced as CVE-2026-142748. It monitors established HTTP connections directed to the server and examines the URI for patterns consistent with the NemesIIS exploit. The rule triggers when it identifies obfuscated sequences in the URL path likely being used to execute unauthorized code, thus allowing attackers to gain administrative privileges on affected Microsoft IIS servers.
-  Updated-Date: '2026_12_10'
+  Summary: This rule detects an attempted remote code execution exploit targeting Microsoft IIS ASP.NET web servers, specifically relating to CVE-2026-142748. The exploit involves the manipulation of a specially crafted URI that uses the "/(S(" pattern, which can lead to unauthorized code execution on the server. The detection is based on identifying encoded patterns and sequences in the requested URI, which suggest a traversal or bypass technique aimed at exploiting a vulnerability in Microsoft IIS. This attack is part of an initial access phase in which the attacker seeks to gain unauthorized control over the server.
+  Updated-Date: '2026_12_15'
 '2072933':
   Created-Date: '2026_12_10'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: f22ebe4f20f347079f45b933ee0ce5b8
+  Rule-Body-Hash: 02fd7da20669470f6205f344c7152df9
   Ruleset: ETOPEN
-  Summary: This rule detects an attempted path traversal exploit targeting Microsoft IIS ASP.NET servers. It specifically aims to identify requests that leverage a vulnerability (CVE-2026-142748) to bypass directory restrictions on a server. The request pattern involves certain obfuscated characters like "." and "/" presented in encoded forms, indicative of a path traversal attempt. By monitoring HTTP requests sent to the server, the rule looks for malicious patterns in the URI path that may be used to exploit the vulnerability.
-  Updated-Date: '2026_12_10'
+  Summary: This rule detects an attempted path traversal exploit targeting Microsoft IIS ASP.NET applications, specifically associated with CVE-2026-142748. The exploit involves manipulating cookie-less URL paths to traverse directories inappropriately on a server. The detection criteria include identifying HTTP requests made to a server with a URI containing specific encoded characters and patterns that signify malicious directory traversal attempts. This technique is often employed to gain unauthorized access or execute unauthorized commands on a target server.
+  Updated-Date: '2026_12_15'
 '2072934':
   Created-Date: '2026_12_10'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: ab7837d6fdfc7464c2a6f346ad07751e
+  Rule-Body-Hash: e734e818519e09656be548a1766bb5e5
   Ruleset: ETOPEN
-  Summary: This rule detects an exploitation attempt targeting Microsoft IIS servers running ASP.NET, specifically focusing on a path traversal vulnerability identified as CVE-2026-142748. It inspects HTTP traffic directed to servers and identifies attempts to exploit improper path handling. The rule looks for URI patterns indicative of path traversal techniques commonly used for accessing unauthorized directories or files, which could lead to unauthorized access or control over the server. This attack represents an initial access attempt on a public-facing application, aiming to exploit security weaknesses in Microsoft's web server environment.
-  Updated-Date: '2026_12_10'
+  Summary: This rule detects exploit attempts targeting Microsoft IIS with ASP.NET, specifically involving a path traversal vulnerability identified as CVE-2026-142748, sometimes referred to as NemesIIS Cookieless. The rule analyzes HTTP traffic destined for servers, identifying malicious patterns in the URI that suggest an attacker is attempting to access unauthorized directories or files by leveraging crafted path traversal sequences. This detection contributes to identifying initial access tactics used in network breaches by exploiting public-facing applications on vulnerable IIS servers.
+  Updated-Date: '2026_12_15'
 '2072935':
   Created-Date: '2026_12_10'
   Custom-Edited: false
@@ -557866,10 +557866,10 @@
   Created-Date: '2026_12_14'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 2e3d34996a49ee0d78ad5a2b11f758a3
+  Rule-Body-Hash: 46b1b837e58cc152354dac70ac6ca50f
   Ruleset: ETOPEN
-  Summary: This rule detects DNS queries made to the dynamic DNS domain "dtdns.org", which can be indicative of abuse services being used for malicious purposes. Dynamic DNS services are often utilized by attackers to obscure the true location of their command-and-control servers or to quickly change the IP addresses associated with their malicious infrastructure. Such activity may represent a potential security risk or unwanted behavior within a network.
-  Updated-Date: '2026_12_14'
+  Summary: This rule detects DNS queries to domains under the "dtdns.org" domain, which is associated with dynamic DNS services. Dynamic DNS services can be misused by attackers to create easily changeable hostnames that point to malicious servers. The presence of a ".dtdns.org" query might indicate potential abuse of legitimate services for malicious purposes.
+  Updated-Date: '2026_12_15'
 '2072950':
   Created-Date: '2026_12_14'
   Custom-Edited: false
@@ -557878,6 +557878,22 @@
   Ruleset: ETOPEN
   Summary: This rule detects the use of a dynamic DNS domain, specifically targeting ".dtdns.org" in the Server Name Indication (SNI) field of TLS traffic. This activity is flagged when a connection is established from inside the network to an external network, indicating potential misuse of dynamic DNS services.
   Updated-Date: '2026_12_14'
+'2072951':
+  Created-Date: '2026_12_15'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: f66680ba7a2b964c50b8d3f194164504
+  Ruleset: ETOPEN
+  Summary: This rule detects DNS queries for the domain "clausegerfild.fun," which is associated with the Win32/Lumma Stealer malware. Lumma Stealer is known for stealing sensitive information from infected systems, and the rule identifies communications to a Command and Control (C2) server. The domain is one of the known indicators of this malware's network activity.
+  Updated-Date: '2026_12_15'
+'2072952':
+  Created-Date: '2026_12_15'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 842e20851aca0ebe75582ba94bc51c63
+  Ruleset: ETOPEN
+  Summary: This rule detects the use of a domain associated with Win32/Lumma Stealer, specifically "clausegerfild.fun", in the Server Name Indicator (SNI) field of TLS traffic. The Lumma Stealer is a type of malware that is employed to steal sensitive information from infected Windows systems. The rule triggers on outbound TLS connections that exhibit the specified domain in the TLS SNI, indicating potential command and control communication related to this malware. It is part of a defensive measure to identify and mitigate infiltration and data exfiltration attempts, locating the threat at its command and control phase.
+  Updated-Date: '2026_12_15'
 '2100110':
   Created-Date: '2024_08_07'
   Custom-Edited: false
