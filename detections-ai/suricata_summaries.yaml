@@ -519674,10 +519674,10 @@
   Created-Date: '2026_03_13'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: adf4308a33046c84d0df570499643629
+  Rule-Body-Hash: 6f60e964c23e9df50c2e6c8cefa3faa8
   Ruleset: ETOPEN
-  Summary: This rule detects command-and-control activity associated with the DemonHavoc malware. It is triggered by an HTTP POST request from an internal network to an external network, specifically when the HTTP URI contains the suspicious path "/a817b028fe/307c2b4390bb/". The request includes a user-agent string characteristic of this malware, which mimics a version of Google Chrome. This pattern is indicative of communication between an infected client endpoint and a remote control server, potentially signaling unauthorized command exfiltration or other malicious activities related to the Havoc malware family.
-  Updated-Date: '2026_03_13'
+  Summary: This rule detects command-and-control (CnC) activity associated with the DemonHavoc malware family. It focuses on HTTP POST requests that include a specific URI pattern ("/a817b028fe/307c2b4390bb/"). The rule is triggered when these requests originate from user agents identifying themselves as a specific version of Chrome browser, denoted by the pattern "Chrome/96.0.4664.110". This activity is indicative of the Havoc malware conducting communication with its CnC server, using established connections to external networks.
+  Updated-Date: '2026_12_17'
 '2068167':
   Created-Date: '2026_03_13'
   Custom-Edited: false
@@ -557946,10 +557946,10 @@
   Created-Date: '2026_12_16'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 9b7aa02d1dfa2d4da1f445e1b472899e
+  Rule-Body-Hash: e323479892fc8404e042682191e633ab
   Ruleset: ETOPEN
-  Summary: This rule detects the use of a malicious domain, "setuptool.cc," in the Server Name Indication (SNI) field during a TLS handshake. The detection is triggered by an established connection from an internal network to an external network, indicating that a client endpoint within the protected network is communicating with a server potentially associated with malicious activity. The rule is designed to identify potential trojan activity by pinpointing communications to this specific domain, thereby aiding in identifying compromised systems that might be reaching out to command-and-control servers or distributing malicious payloads.
-  Updated-Date: '2026_12_16'
+  Summary: This rule detects traffic to a malicious domain by monitoring TLS Server Name Indication (SNI) fields for any connection from the internal network to external locations where the matched SNI ends with ".setuptool.cc". This behavior is associated with malware activity that uses this specific domain during its operations.
+  Updated-Date: '2026_12_17'
 '2072960':
   Created-Date: '2026_12_16'
   Custom-Edited: false
@@ -557974,6 +557974,22 @@
   Ruleset: ETOPEN
   Summary: This rule detects activity associated with the Vite Backdoor malware by identifying HTTP POST requests to the "/_sw_rpc" endpoint, which is characteristic of its communication pattern. The rule is triggered for HTTP traffic destined for network servers or internal addresses, indicating a potential backdoor communication attempt targeting server environments.
   Updated-Date: '2026_12_16'
+'2072963':
+  Created-Date: '2026_12_17'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: b1d3c94b8e079376230cf10247976ad7
+  Ruleset: ETOPEN
+  Summary: This rule detects an attempted exploitation of the Oracle Database using the XDB component, specifically targeting the Oracle24Shell vulnerability (CVE-2026-127507). The attack involves a malformed AWS authorization attempt intended to exploit this vulnerability for unauthorized code execution on the server. The rule triggers on TCP traffic destined for a specified network's IP address on port 1521, indicating an established connection to a server, and matches specific HTTP header contents associated with the unauthorized AWS access attempt.
+  Updated-Date: '2026_12_17'
+'2072964':
+  Created-Date: '2026_12_17'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 0de65caf7f5c914d7acd4112ce03210a
+  Ruleset: ETOPEN
+  Summary: This rule detects an attempted exploit against Oracle Database's XDB component, specifically targeting the vulnerability known as Oracle24Shell (CVE-2026-127507). The detection is triggered by a malformed Basic Authorization header in HTTP traffic directed towards the server. The exploit could potentially enable unauthorized remote code execution on vulnerable Oracle Database servers. This rule monitors for HTTP connections where the authorization header contains a specific pattern indicative of this exploit attempt, helping to prevent unauthorized administrative actions on the system. The rule is aligned with security strategies involving the exploitation of public-facing applications as part of an initial access tactic.
+  Updated-Date: '2026_12_17'
 '2100110':
   Created-Date: '2024_08_07'
   Custom-Edited: false
