@@ -518970,10 +518970,10 @@
   Created-Date: '2026_03_10'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 0b8813478277578377b8d18af8c3bede
+  Rule-Body-Hash: 592e68c67eb90731c042a017c91add64
   Ruleset: ETOPEN
-  Summary: This rule detects an HTTP response indicating the presence of the MeshCentral Remote Monitoring and Management (RMM) Admin Panel. MeshCentral is a software platform used for managing and monitoring various client devices remotely. The detection is based on identifying specific HTML title elements in the HTTP response body pointing to a MeshCentral login page, suggesting potential remote access trojan activity targeting client endpoints.
-  Updated-Date: '2026_03_10'
+  Summary: This rule detects HTTP traffic associated with the MeshCentral remote monitoring and management (RMM) tool by identifying responses from its admin panel. It specifically looks for HTML page titles that include "MeshCentral" followed by "Login" within the response body. This pattern indicates the presence of MeshCentral's interface, which is used for managing and controlling connected devices over a network.
+  Updated-Date: '2026_12_18'
 '2068079':
   Created-Date: '2026_03_10'
   Custom-Edited: false
@@ -531818,10 +531818,10 @@
   Created-Date: '2026_06_10'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 9206acf9e729b7ee14c6cddbfc3945de
+  Rule-Body-Hash: 34bed39268836e8e9d7c5472e291d81e
   Ruleset: ETOPEN
-  Summary: This rule detects an attempted buffer overflow attack targeting Tenda networking equipment through its voip_other_set function, specifically exploiting the funckey_transfer parameter. The attack is characterized by a POST request that includes a URL path to "/boafrm/voip_other_set" and a request body with the parameter "funckey_transfer=," followed by an excessively long string containing 100 or more characters before any '&' character or end of the string. This activity is associated with the CVE-2026-11498 vulnerability and poses a significant security risk as it can potentially lead to remote code execution on vulnerable devices.
-  Updated-Date: '2026_06_10'
+  Summary: This rule detects a buffer overflow attempt on Tenda networking equipment specifically targeting the `voip_other_set` functionality. It is triggered by a POST request to the `/boafrm/voip_other_set` URI and looks for the `funckey_transfer` parameter, analyzing the request body for content exceeding 100 characters before an ampersand or end of the line. This exploit is identified as CVE-2026-11498 and presents a significant threat level as it targets publicly facing applications, which can lead to potential unauthorized access or attack on vulnerable Tenda devices.
+  Updated-Date: '2026_12_18'
 '2069687':
   Created-Date: '2026_06_10'
   Custom-Edited: false
@@ -553258,10 +553258,10 @@
   Created-Date: '2026_10_07'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 176809e9bd7209043a6e43e1744ec5f4
+  Rule-Body-Hash: 63df383933f6c36f4f28957c3ad5b90b
   Ruleset: ETOPEN
-  Summary: This rule detects an attempt by the ContEXE Stealer malware to exfiltrate data using the HTTP PUT method in an established connection from the internal network to an external network. It monitors HTTP requests to the URI path starting with "/v1/backup/" and requires the request body to begin with certain specific patterns, including the presence of "PC_INFO.txt" and identifiers for machine-related information. The request is identified by a unique pattern often used in data exfiltration attempts by this stealer, which typically targets Windows systems for collecting and transmitting sensitive information.
-  Updated-Date: '2026_10_07'
+  Summary: This rule detects attempts by the ContEXE Stealer malware to exfiltrate data. The detection focuses on the HTTP PUT method used in an established connection to a server. It identifies a specific URI pattern associated with backup activities. The rule searches for HTTP requests containing uniquely formatted patterns resembling UUIDs and specific strings in the request body such as "PC_INFO.txt," "machine_id," "tag," and "agent." These indicators point to an attempt to transfer sensitive system information using recognizable data signatures and methods, highlighting unauthorized data collection activity.
+  Updated-Date: '2026_12_18'
 '2072374':
   Created-Date: '2026_10_07'
   Custom-Edited: false
@@ -557990,6 +557990,78 @@
   Ruleset: ETOPEN
   Summary: This rule detects an attempted exploit against Oracle Database's XDB component, specifically targeting the vulnerability known as Oracle24Shell (CVE-2026-127507). The detection is triggered by a malformed Basic Authorization header in HTTP traffic directed towards the server. The exploit could potentially enable unauthorized remote code execution on vulnerable Oracle Database servers. This rule monitors for HTTP connections where the authorization header contains a specific pattern indicative of this exploit attempt, helping to prevent unauthorized administrative actions on the system. The rule is aligned with security strategies involving the exploitation of public-facing applications as part of an initial access tactic.
   Updated-Date: '2026_12_17'
+'2072965':
+  Created-Date: '2026_12_18'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: a932425668a7496f6cf35719ce25c16a
+  Ruleset: ETOPEN
+  Summary: This rule detects DNS queries related to the Win32/Lumma Stealer, specifically targeting the command-and-control (CnC) domain "clafvom.qpon". The Lumma Stealer is a type of malware designed to steal sensitive information from infected systems. This rule identifies potentially malicious activity by monitoring for DNS lookups to this suspicious domain, which is associated with the malware's communication mechanism. The detection is part of efforts to track and prevent the command-and-control tactics utilized by this malware family.
+  Updated-Date: '2026_12_18'
+'2072966':
+  Created-Date: '2026_12_18'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 695461418aec909da63ae883d356a85c
+  Ruleset: ETOPEN
+  Summary: This rule detects TLS traffic to a domain associated with the Lumma Stealer malware, specifically targeting the domain "clafvom.qpon" in the Server Name Indication (SNI) field. The Lumma Stealer is known for stealing sensitive information from infected systems. The rule triggers when traffic from the internal network is observed communicating with this suspicious domain, categorizing it under command and control activities.
+  Updated-Date: '2026_12_18'
+'2072967':
+  Created-Date: '2026_12_18'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: fa267ffa97ff78d21b8de173acb0ec8f
+  Ruleset: ETOPEN
+  Summary: This rule detects a DNS query for the domain "elasticeffes.cam," which is associated with the Win32/Lumma Stealer malware. Lumma Stealer is a type of malicious software designed to steal sensitive information from an infected system. The rule identifies potential command and control (CnC) activity related to this malware by flagging attempts to resolve this known CnC domain, indicative of an infected endpoint communicating with its control servers.
+  Updated-Date: '2026_12_18'
+'2072968':
+  Created-Date: '2026_12_18'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: fb946b2e4c45e9cb84e81495c27fe1a2
+  Ruleset: ETOPEN
+  Summary: This rule detects network traffic to a known malicious domain associated with Lumma Stealer, a type of malware designed to steal sensitive information from Windows systems. It identifies the presence of the domain "elasticeffes.cam" within the Server Name Indication (SNI) field of TLS connections, suggesting potential control or communication with a command and control server related to the Lumma Stealer malware.
+  Updated-Date: '2026_12_18'
+'2072969':
+  Created-Date: '2026_12_18'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 1cd5c8144b761160658c31803a0ca0cd
+  Ruleset: ETOPEN
+  Summary: This rule detects DNS queries related to the Win32/Lumma Stealer malware, specifically targeting the command-and-control domain "newflux75.xyz". The detection is focused on DNS lookups where this domain appears, indicating potential communication with a server associated with Lumma Stealer, a type of malicious software. This rule is designed to identify and alert on suspicious network activity that may signify an attempt to connect to or communicate with the Lumma Stealer malware's control infrastructure.
+  Updated-Date: '2026_12_18'
+'2072970':
+  Created-Date: '2026_12_18'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: a74854c79fc5fe6d66a4db0ee8fe912f
+  Ruleset: ETOPEN
+  Summary: This rule detects TLS traffic directed to a domain associated with the Lumma Stealer malware, specifically "newflux75.xyz", within the Server Name Indication (SNI) field of the TLS handshake. This domain is recognized as being involved in command and control activities related to the Win32/Lumma Stealer, which is malware known for stealing sensitive information from infected systems. The detection occurs when there is an established connection from a host within the home network to any external server, and the domain name is identified case-insensitively.
+  Updated-Date: '2026_12_18'
+'2072971':
+  Created-Date: '2026_12_18'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: f9b4361c58f568b2c789a2e4d9923268
+  Ruleset: ETOPEN
+  Summary: This rule detects an attempt to exploit a vulnerability in Citrix NetScaler (CVE-2026-141110) that allows an authentication bypass through a specific HTTP request pattern. It identifies an incoming HTTP request to a server, checking for a URI containing "/nitro/v1/MESSAGE_TYPE_INTERNAL/mps_system_operation" and verifies the host is set to localhost or a similar pattern. Additionally, it looks for a particular sequence of bytes representing the "execute_system_command" operation in the request body, indicating a potential malicious attempt to execute unauthorized commands on the server using this vulnerability.
+  Updated-Date: '2026_12_18'
+'2072972':
+  Created-Date: '2026_12_18'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: b703159e27abcf507d6c2f1a0771b9f9
+  Ruleset: ETOPEN
+  Summary: This rule detects HTTP traffic from a compromised internal network to an external network where a custom HTTP header "x-tds-browser-check" is present. This header is associated with Traffic Direction Systems (TDS), which are used by attackers to distribute malware via malicious URLs. The rule triggers when this specific header, in lowercase, is identified in established outbound HTTP connections, indicating potential involvement with TDS-related malicious activities. The detection is limited to one event per source IP address every five minutes to minimize false positives.
+  Updated-Date: '2026_12_18'
+'2072973':
+  Created-Date: '2026_12_18'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: e60d01b3a2838a08efe4db4c8569d9a4
+  Ruleset: ETOPEN
+  Summary: This rule detects an HTTP cookie containing specific patterns associated with a Traffic Distribution System (TDS), used for browser checks. TDS is known for redirecting web traffic to malicious sites or delivering malware. The detection targets packets from internal network hosts to external networks, indicating network communications that may be part of discovery activities typically used for gaining information about network connections, aligning with tactics for system network connections discovery. The rule triggers on observing a particular cookie pattern at the start of the HTTP cookie header, taking into account the frequency of occurrences to limit alerts.
+  Updated-Date: '2026_12_18'
 '2100110':
   Created-Date: '2024_08_07'
   Custom-Edited: false
