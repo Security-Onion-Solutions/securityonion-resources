@@ -558062,6 +558062,78 @@
   Ruleset: ETOPEN
   Summary: This rule detects an HTTP cookie containing specific patterns associated with a Traffic Distribution System (TDS), used for browser checks. TDS is known for redirecting web traffic to malicious sites or delivering malware. The detection targets packets from internal network hosts to external networks, indicating network communications that may be part of discovery activities typically used for gaining information about network connections, aligning with tactics for system network connections discovery. The rule triggers on observing a particular cookie pattern at the start of the HTTP cookie header, taking into account the frequency of occurrences to limit alerts.
   Updated-Date: '2026_12_18'
+'2072974':
+  Created-Date: '2026_12_21'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 68534f5e665bf8eb68eb02bee18c383c
+  Ruleset: ETOPEN
+  Summary: This rule detects a malformed HTTP chunked multipart POST request, which is associated with web application attacks. The suspicious activity is characterized by an established connection to a server and involves the use of the HTTP POST method with a content type of "multipart/form-data." The rule specifically flags requests with an invalid chunk length, which suggests the exploitation of a vulnerability in PHP or Apache servers (CVE-2026-151113). This exploit aims to gain unauthorized access to a public-facing application, posing a significant performance impact and is an initial access tactic used by attackers.
+  Updated-Date: '2026_12_21'
+'2072975':
+  Created-Date: '2026_12_21'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 363ab6b9d56ff98ba627906c1e93c858
+  Ruleset: ETOPEN
+  Summary: This rule detects attempts to exploit a vulnerability in Drupal's JSON:API module, specifically targeting a relationship-based filter query. Identified as CVE-2026-154269, the attack is characterized by malicious requests to the Drupal server's `/jsonapi` endpoint that include specific filter parameters. If successful, this exploit could lead to unauthorized access or manipulation of data. The rule is triggered when such a pattern is observed in HTTP traffic directed towards a server, with the potential implication being a web application attack.
+  Updated-Date: '2026_12_21'
+'2072976':
+  Created-Date: '2026_12_21'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 10a97c9d88a1374b38bbc54c41a58c30
+  Ruleset: ETOPEN
+  Summary: This rule detects a registration request from the Coruna/DarkSword Exploit Kit, specifically targeting iOS devices. It identifies HTTP traffic originating from an internal network to an external one, focusing on communications where the payload starts with a JSON object containing a "deviceUUID" field, and subsequently includes "ios_version" and "landing_domain" elements. This exploit kit is known for leveraging vulnerabilities in iOS ecosystems, posing a significant threat through drive-by compromise tactics. The detection relies on established network connections to identify potential exploitative behavior associated with these malicious kits.
+  Updated-Date: '2026_12_21'
+'2072977':
+  Created-Date: '2026_12_21'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 6f398dea39ab397f4e7a5832f7e5a5f3
+  Ruleset: ETOPEN
+  Summary: This rule detects a response indicating device registration from the Coruna or DarkSword Exploit Kit, which are known iOS exploit kits. The rule identifies a command-and-control (C2) server's response in the HTTP response body from an external network to a home network, where certain conditions and content patterns are matched. DarkSword is associated with exploiting vulnerabilities in iOS devices, facilitating malicious activities by compromising mobile clients and gaining initial access through drive-by compromises.
+  Updated-Date: '2026_12_21'
+'2072978':
+  Created-Date: '2026_12_21'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 336d237f39419389a42958f63b12687e
+  Ruleset: ETOPEN
+  Summary: This rule detects network activity associated with the Coruna/DarkSword Exploit Kit, which is linked to the exfiltration of logs from vulnerable devices. The detection is triggered by examining HTTP traffic where the request body starts with specific JSON-like content identifying a device UUID and contains references to "logs" and specific path indicators such as "main_landing". The rule is designed to identify and capture attempts by the exploit kit to extract potentially sensitive information from iOS mobile clients, highlighting a threat to initial access through drive-by compromises.
+  Updated-Date: '2026_12_21'
+'2072979':
+  Created-Date: '2026_12_21'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 9d8b279db32daeee5f917c9d0c5f4037
+  Ruleset: ETOPEN
+  Summary: This rule detects network traffic indicative of the Coruna/DarkSword Exploit Kit landing page. It identifies specific patterns within HTTP response bodies that suggest the exploit kit is being delivered. The Coruna/DarkSword exploit kits target iOS devices with the intent to compromise them, potentially leveraging vulnerabilities related to mobile clients' operating systems. The rule is focused on traffic flowing to an internal network from external sources and is specifically searching for executables or scripts targeting iOS devices to gain unauthorized access or control. This detection is designed to alert on the initial stages of a drive-by compromise, where malicious code is invisibly delivered to a user's device.
+  Updated-Date: '2026_12_21'
+'2072980':
+  Created-Date: '2026_12_21'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 463392dc8fdb07ca5ead2d5595646ea7
+  Ruleset: ETOPEN
+  Summary: This rule detects the registration landing page activity of the Coruna/DarkSword Exploit Kit. It identifies responses sent to a client device wherein specific phrases related to the registration and server communications are present. The exploit kit is associated with targeting iOS devices to register them before exploit code execution. The DarkSword and Coruna exploit kits are known for their capabilities to compromise iOS systems, facilitating malicious activities before any exploit payloads are delivered. This detection is part of a broader effort to monitor and prevent potential exploit attempts against mobile clients by identifying communication patterns typically seen with these exploit kits.
+  Updated-Date: '2026_12_21'
+'2072981':
+  Created-Date: '2026_12_21'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 6ea6bff76b946fd59e83cbcefd290b5d
+  Ruleset: ETOPEN
+  Summary: This rule detects network traffic indicating the presence of the Coruna or DarkSword Exploit Kit registration landing page aimed at iOS Safari browsing clients. The detection is based on specific patterns found in the HTTP response body that signify the use of an exploit method related to generating random UUIDs via JavaScript functions, which are associated with this particular exploit kit. These exploit kits target iOS devices to conduct attacks that facilitate initial access through drive-by compromise tactics.
+  Updated-Date: '2026_12_21'
+'2072982':
+  Created-Date: '2026_12_21'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: ba0fd0fdadf22dc4978517dd371c4c44
+  Ruleset: ETOPEN
+  Summary: This rule detects network activity involving the Coruna/DarkSword Exploit Kit, specifically targeting mobile clients like iOS devices. It identifies an HTTP response containing specific markers consistent with exploit kit registration functions, including identifiers such as "deviceUUID", "ios_version", "channelCode", "screen", and "landing_domain". The rule indicates potential malicious activity associated with mobile client exploitation through a drive-by compromise technique, exploiting vulnerabilities in order to gain initial access to the target device.
+  Updated-Date: '2026_12_21'
 '2100110':
   Created-Date: '2024_08_07'
   Custom-Edited: false
