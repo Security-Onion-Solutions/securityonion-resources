@@ -121658,10 +121658,10 @@
   Created-Date: '2024_08_07'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 76d634d021e85189c717790a1a3f4d64
+  Rule-Body-Hash: 656f7e008e2b3f0ea2dc3928b6947bd3
   Ruleset: ETOPEN
-  Summary: This rule detects a potential infection of the malicious software known as TheMoon, which targets Linksys routers. It triggers when an HTTP GET request is made to port 8080 with a URI of "/HNAP1/" and a hostname composed entirely of numeric IP address patterns. This behavior is indicative of TheMoon worm attempting to exploit vulnerabilities in the router.
-  Updated-Date: '2026_09_08'
+  Summary: This rule detects an HTTP request targeting a home network on port 8080 that matches a specific URI pattern associated with the TheMoon malware. TheMoon is a worm that exploits certain vulnerabilities in Linksys routers. The rule is triggered when an HTTP GET request is made to the "/HNAP1/" URI and the host matches an IPv4 address format. This activity signifies a potential attempt by TheMoon to propagate through vulnerable Linksys devices by sending crafted HTTP requests aimed at taking control of the routers.
+  Updated-Date: '2026_12_22'
 '2018132':
   Created-Date: '2024_08_07'
   Custom-Edited: false
@@ -557874,10 +557874,10 @@
   Created-Date: '2026_12_14'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 3019a7f14adcdaec0ba3e06ee131de3c
+  Rule-Body-Hash: 4ce4ad3f11404a91d1db7b673b4e2d54
   Ruleset: ETOPEN
-  Summary: This rule detects the use of a dynamic DNS domain, specifically targeting ".dtdns.org" in the Server Name Indication (SNI) field of TLS traffic. This activity is flagged when a connection is established from inside the network to an external network, indicating potential misuse of dynamic DNS services.
-  Updated-Date: '2026_12_14'
+  Summary: This rule detects the use of a dynamic DNS domain, specifically within the TLS Server Name Indication (SNI) field, associated with the "dtdns.org" domain. Dynamic DNS services like those provided by "dtdns.org" are often abused for malicious purposes such as hiding the origin of attacks or distributing malware. The detection occurs in a traffic flow that is established and directed to a server.
+  Updated-Date: '2026_12_22'
 '2072951':
   Created-Date: '2026_12_15'
   Custom-Edited: false
@@ -558134,6 +558134,174 @@
   Ruleset: ETOPEN
   Summary: This rule detects network activity involving the Coruna/DarkSword Exploit Kit, specifically targeting mobile clients like iOS devices. It identifies an HTTP response containing specific markers consistent with exploit kit registration functions, including identifiers such as "deviceUUID", "ios_version", "channelCode", "screen", and "landing_domain". The rule indicates potential malicious activity associated with mobile client exploitation through a drive-by compromise technique, exploiting vulnerabilities in order to gain initial access to the target device.
   Updated-Date: '2026_12_21'
+'2072983':
+  Created-Date: '2026_12_22'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: b839fe2fc42e383962a57c297c93af7b
+  Ruleset: ETOPEN
+  Summary: This rule detects DNS queries for the domain "n.alox.one," which is associated with command and control (CnC) infrastructure for the Variola RAT (Remote Access Trojan). This type of malware is capable of providing unauthorized remote access to infected systems, allowing attackers to execute commands, exfiltrate data, and potentially deploy additional malicious modules. The detection focuses on network traffic originating from the protected network to any destination, alerting when this specific malicious domain is queried.
+  Updated-Date: '2026_12_22'
+'2072984':
+  Created-Date: '2026_12_22'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: c5d6a8544a75cf9890033011aafb641d
+  Ruleset: ETOPEN
+  Summary: This rule detects potential communication with a command and control domain associated with the Variola Remote Access Trojan (RAT) through the presence of the specific domain "n.alox.one" in the TLS Server Name Indication (SNI) during an established connection from an internal network to an external network. Variola RAT is malware that can give attackers remote access to infected systems. The rule targets outgoing traffic where this domain is observed, indicating potential malicious activity or compromise by Variola RAT.
+  Updated-Date: '2026_12_22'
+'2072985':
+  Created-Date: '2026_12_22'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 511b80214a8ba28828112ec2f8d291dd
+  Ruleset: ETOPEN
+  Summary: This rule detects DNS queries for the domain "pamelafa.fun," which is associated with the command-and-control (CnC) activities of the malware known as Win32/Lumma Stealer. The Lumma Stealer malware is known for stealing sensitive information from infected systems, and communication with its CnC server involves DNS lookups to specific domains like "pamelafa.fun." This detection is crucial for identifying and mitigating potential threats from compromised client endpoints attempting to communicate with the malware's infrastructure.
+  Updated-Date: '2026_12_22'
+'2072986':
+  Created-Date: '2026_12_22'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 14b4298ea996ce4df03ca33e31d8cb6a
+  Ruleset: ETOPEN
+  Summary: This rule detects the use of a specific domain, "pamelafa.fun," in the TLS Server Name Indication (SNI) during an established connection to a server. The domain is associated with the Lumma Stealer, a type of malware known for stealing information from infected Windows systems. The rule is triggered when any outgoing traffic from the monitored network shows the observed malicious domain name, indicating a possible command and control activity over the TLS protocol. The detection targets the source IP of the traffic to identify potential threats within the network.
+  Updated-Date: '2026_12_22'
+'2072987':
+  Created-Date: '2026_12_22'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: e8a5d3e5041cfba5760ac6220de66b3d
+  Ruleset: ETOPEN
+  Summary: This rule detects DNS queries for the domain "suprafox.fun," which is associated with the Win32/Lumma Stealer malware. Lumma Stealer is a type of malicious software designed to exfiltrate sensitive information from infected endpoints. The detection focuses on command-and-control (CnC) communications typically seen in malware operations. The rule is tailored to identify these DNS lookups to mitigate potential data theft or unauthorized access orchestrated by Lumma Stealer.
+  Updated-Date: '2026_12_22'
+'2072988':
+  Created-Date: '2026_12_22'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: e9af4cbd3389990eaf2bc1d42a13d508
+  Ruleset: ETOPEN
+  Summary: This rule detects the use of the domain "suprafox.fun" in the Server Name Indication (SNI) field of a TLS handshake, which is associated with the Lumma Stealer malware. Lumma Stealer is a malicious software that facilitates unauthorized access by stealing credentials and other sensitive information. The rule triggers an alert when an established TLS connection is initiated from a monitored internal network to an external server containing this suspicious domain in the SNI, indicating potential command-and-control communication activity related to Lumma Stealer.
+  Updated-Date: '2026_12_22'
+'2072989':
+  Created-Date: '2026_12_22'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 67aefe5fe8dd9dd5836ccdb42a19d412
+  Ruleset: ETOPEN
+  Summary: This rule detects DNS queries for the domain "valleydod.fun," which is associated with the command and control infrastructure of the Win32/Lumma Stealer malware. Lumma Stealer is a type of malware designed to extract sensitive information from infected systems. The rule triggers when a DNS lookup containing "valleydod.fun" is performed, highlighting potential communications with this malicious domain, indicative of a compromised system engaging in suspicious activity consistent with command and control patterns.
+  Updated-Date: '2026_12_22'
+'2072990':
+  Created-Date: '2026_12_22'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 38c420c132c0de1b3b7fd0e439f8d78d
+  Ruleset: ETOPEN
+  Summary: This rule detects the use of a specific domain, "valleydod.fun", utilized by the Win32/Lumma Stealer malware within a TLS server name indication (SNI) during established connections to a server. The detection indicates potential communication with a command-and-control server related to the Lumma Stealer, which is known for stealing sensitive information from infected systems. The use of this domain in a network session may suggest unauthorized data exfiltration related to this malware family.
+  Updated-Date: '2026_12_22'
+'2072991':
+  Created-Date: '2026_12_22'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: c8efd52621fec520f9613940742a8596
+  Ruleset: ETOPEN
+  Summary: This rule detects DNS queries to the ".dnshook.site" domain, which is associated with the DNS Logging Service provided by Webhook.site. This service is used for gathering victim network information, potentially as part of reconnaissance efforts. The rule identifies the presence of ".dnshook.site" in a DNS lookup, indicating possible use of this service.
+  Updated-Date: '2026_12_22'
+'2072992':
+  Created-Date: '2026_12_22'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: d00c235ce94b38cba40a47984bfcaf6a
+  Ruleset: ETOPEN
+  Summary: This rule detects traffic indicative of the use of the DNS Logging Service by Webhook.site, specifically when the domain "dnshook.site" is present within the Server Name Indication (SNI) of a TLS connection. This domain is related to the logging function offered by Webhook.site, which allows for DNS-related event logging and network information gathering activities.
+  Updated-Date: '2026_12_22'
+'2072993':
+  Created-Date: '2026_12_22'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 2c0e0f77f14b69936c9822722032e7a9
+  Ruleset: ETOPEN
+  Summary: This rule detects HTTP requests containing the "X-DT-OneAgent" header, which indicates the presence of Dynatrace OneAgent communication. Dynatrace OneAgent is a performance monitoring tool used for application performance management across infrastructure and services. The detection focuses on HTTP headers in outbound traffic from internal networks, tracking the presence of this specific header as a potential marker of Dynatrace activity. The rule employs a threshold to limit alerts to one occurrence every five minutes from a single source IP address.
+  Updated-Date: '2026_12_22'
+'2072994':
+  Created-Date: '2026_12_22'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 8fcb841dfce5aba2a56ea52e02dde9eb
+  Ruleset: ETOPEN
+  Summary: This rule detects the presence of a Dynatrace OneAgent Probe Installer by observing specific HTTP response body content in network traffic from external sources to an internal network. It identifies the installation process of Dynatrace's OneAgent, a monitoring tool used for application performance management and infrastructure monitoring, by checking for unique characteristics within the response, such as the "X-DT-OneAgent" header and associated pattern "Dynatrace-OneAgentProbe". The detection is limited to once every 300 seconds per destination to manage alert volume.
+  Updated-Date: '2026_12_22'
+'2072995':
+  Created-Date: '2026_12_22'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 2f5933025742a0bcba778826147d1644
+  Ruleset: ETOPEN
+  Summary: This rule detects HTTP requests with a User-Agent string that includes "CyberStrikeAI/". It identifies outbound traffic from a client to a server, particularly focusing on connections where "CyberStrikeAI/" is the beginning of the User-Agent header. CyberStrikeAI is a tool that could be associated with penetration testing activities, and the rule is intended to identify its usage based on the specific User-Agent pattern within network communications.
+  Updated-Date: '2026_12_22'
+'2072996':
+  Created-Date: '2026_12_22'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 3c9d8400e331a2bccf7e2c5c551f9553
+  Ruleset: ETOPEN
+  Summary: This rule detects HTTP traffic where the User-Agent header contains "CyberStrikeAI-WebShell/", indicating the use of the CyberStrikeAI WebShell. CyberStrikeAI is a tool used for penetration testing and security assessments, and the presence of this specific User-Agent string suggests potential use of the WebShell, which could facilitate unauthorized access or control over a web application server.
+  Updated-Date: '2026_12_22'
+'2072997':
+  Created-Date: '2026_12_22'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 76191415497ddf920f0b7b5e2dee686a
+  Ruleset: ETOPEN
+  Summary: This rule detects outbound HTTP traffic from a network that includes an "x-implant-token" header in a request, indicating potential communication with CyberStrikeAI, a type of implant malware. The rule is designed to monitor established connections where the client is sending data to a server. The presence of the specific header suggests the possible use of the CyberStrikeAI implant, which is associated with advanced threat activities and likely targets client endpoints. By detecting this pattern, the rule aids in identifying malicious activity related to this particular implant.
+  Updated-Date: '2026_12_22'
+'2072998':
+  Created-Date: '2026_12_22'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 6d40181b8d4fabe4f55c4eb5581fe96f
+  Ruleset: ETOPEN
+  Summary: This rule detects TLS connections in which the certificate subject contains the string "cyberstrikeai". It is intended to identify communications involving the AOF CyberStrikeAI, which might indicate AI-based penetration testing activities or other monitoring tasks connected to this software. The detection is case insensitive and targets data flowing to the client within an established TLS connection.
+  Updated-Date: '2026_12_22'
+'2072999':
+  Created-Date: '2026_12_22'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: f1dc98e45b8b3d614ff8249ff52bd155
+  Ruleset: ETOPEN
+  Summary: This rule detects the presence of a TLS certificate issued by CyberStrikeAI, identified through the specific certificate issuer containing "cyberstrikeai". The detection occurs in encrypted traffic (TLS) from a server to a client, indicating possible activity related to CyberStrikeAI, which is known for penetration testing and potentially other cybersecurity uses.
+  Updated-Date: '2026_12_22'
+'2073000':
+  Created-Date: '2026_12_22'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 99cefc29979db0034b863f4e60aaaa93
+  Ruleset: ETOPEN
+  Summary: This rule detects HTTP GET requests to a server from a client within the monitored network, specifically targeting the URI that starts with "/projects/". It is designed to identify activity related to the AOF Cairn Dispatcher, which involves project polling behavior within this software framework. The Cairn Dispatcher is a component involved in managing and distributing tasks or projects, often employed in environments where task distribution is automated and monitored. The rule uses a regular expression to match URIs that conform to a specified numerical pattern, likely indicative of a specific project identification scheme.
+  Updated-Date: '2026_12_22'
+'2073001':
+  Created-Date: '2026_12_22'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: a5b75b230dfa9076aaa468109c5b8d73
+  Ruleset: ETOPEN
+  Summary: This rule detects HTTP POST requests to server URIs starting with "/projects/", part of the Cairn Dispatcher Protocol, which is used in software components related to AOF (Automated Order Fulfillment). It specifically identifies patterns such as "proj_intents", "proj_reason", "proj_steps", "proj_goals", or "complete" immediately following "projects/". The rule targets JSON content types in the HTTP request body, indicating data exchange possibly related to project management, task automation, or workflow orchestration, often leveraged in AI-driven environments. This monitoring alerts for suspicious or unauthorized attempts to interact with project-related resources, which could suggest efforts to manipulate or intercept automated processes.
+  Updated-Date: '2026_12_22'
+'2073002':
+  Created-Date: '2026_12_22'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: dc6728e1cfa7d8a76a9dfad1a20986a8
+  Ruleset: ETOPEN
+  Summary: This rule detects an HTTP request sent to a server that contains the "x-cairn-internal-token" header, which indicates activity related to the Rabbit/Cairn software. The alert is triggered when this specific internal header is observed, suggesting potential reconnaissance or abnormal activity associated with this software, which is linked to a project or entity referred to as Rabbit.
+  Updated-Date: '2026_12_22'
+'2073003':
+  Created-Date: '2026_12_22'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: ea19f4a2a713d336dc5f52148c34c26f
+  Ruleset: ETOPEN
+  Summary: This rule detects the presence of a custom HTTP response header, specifically "x-cairn-server-time-ms", indicating activity that may involve AOF Cairn, which could be related to specific internal tracking or custom server processes that require monitoring. The rule is triggered when the specified header is observed in HTTP responses directed to the client over an established connection.
+  Updated-Date: '2026_12_22'
 '2100110':
   Created-Date: '2024_08_07'
   Custom-Edited: false
