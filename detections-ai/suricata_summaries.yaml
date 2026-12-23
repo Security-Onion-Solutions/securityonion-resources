@@ -557354,10 +557354,10 @@
   Created-Date: '2026_12_03'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 2504358154b7a134220ae08b820a0f33
+  Rule-Body-Hash: ac3bdf22929e00cf8559bebe141d3109
   Ruleset: ETOPEN
-  Summary: This rule detects potential exploitation attempts of a Microsoft Outlook vulnerability, specifically the CVE-2023-23397, which can lead to an elevation of privilege. The detection targets SMTP traffic within an established connection directed to server addresses, specifically scanning for a particular payload pattern indicative of this vulnerability. The rule examines the message content for certain hexadecimal sequences and string patterns associated with potentially malicious Outlook appointment items. Such detection helps in identifying unauthorized privilege escalation attempts leveraging this specific vulnerability within network communications.
-  Updated-Date: '2026_12_03'
+  Summary: This rule detects a payload associated with an elevation of privilege vulnerability in Microsoft Outlook, identified as CVE-2023-23397. The detection is triggered by specific patterns within SMTP traffic that indicate an exploit attempt. The rule recognizes certain hexadecimal sequences and strings indicative of a malicious file, such as a structured email related to Outlook appointments, which could potentially allow an attacker to execute arbitrary code or gain elevated privileges on the server. This is critical for maintaining the security of systems utilizing Microsoft Outlook for email communication.
+  Updated-Date: '2026_12_23'
 '2072886':
   Created-Date: '2026_12_03'
   Custom-Edited: false
@@ -558146,10 +558146,10 @@
   Created-Date: '2026_12_22'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: c5d6a8544a75cf9890033011aafb641d
+  Rule-Body-Hash: 7abae1fd293a5482032b8f7dd8107d02
   Ruleset: ETOPEN
-  Summary: This rule detects potential communication with a command and control domain associated with the Variola Remote Access Trojan (RAT) through the presence of the specific domain "n.alox.one" in the TLS Server Name Indication (SNI) during an established connection from an internal network to an external network. Variola RAT is malware that can give attackers remote access to infected systems. The rule targets outgoing traffic where this domain is observed, indicating potential malicious activity or compromise by Variola RAT.
-  Updated-Date: '2026_12_22'
+  Summary: This rule detects traffic related to the Variola RAT, a type of remote access trojan malware, by identifying the use of a specific domain ("n.alox.one") in the TLS Server Name Indication (SNI) during an established connection to a server. This domain is associated with command-and-control communication for the Variola RAT, potentially indicating compromised client endpoints engaged in malicious activities.
+  Updated-Date: '2026_12_23'
 '2072985':
   Created-Date: '2026_12_22'
   Custom-Edited: false
@@ -558202,10 +558202,10 @@
   Created-Date: '2026_12_22'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: c8efd52621fec520f9613940742a8596
+  Rule-Body-Hash: 74e8c04c2a8761f2ecc632f90cbb5bb0
   Ruleset: ETOPEN
-  Summary: This rule detects DNS queries to the ".dnshook.site" domain, which is associated with the DNS Logging Service provided by Webhook.site. This service is used for gathering victim network information, potentially as part of reconnaissance efforts. The rule identifies the presence of ".dnshook.site" in a DNS lookup, indicating possible use of this service.
-  Updated-Date: '2026_12_22'
+  Summary: This rule detects DNS queries that are associated with the logging service provided by Webhook.site, specifically looking for requests ending with ".dnshook.site". Such queries may indicate reconnaissance activities aimed at gathering victim network information by using the DNS lookup feature of the dnshook service.
+  Updated-Date: '2026_12_23'
 '2072992':
   Created-Date: '2026_12_22'
   Custom-Edited: false
@@ -558302,6 +558302,262 @@
   Ruleset: ETOPEN
   Summary: This rule detects the presence of a custom HTTP response header, specifically "x-cairn-server-time-ms", indicating activity that may involve AOF Cairn, which could be related to specific internal tracking or custom server processes that require monitoring. The rule is triggered when the specified header is observed in HTTP responses directed to the client over an established connection.
   Updated-Date: '2026_12_22'
+'2073004':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 6be510a0b5c4afea7ce3686e44c27f65
+  Ruleset: ETOPEN
+  Summary: This rule detects traffic involving the use of a default root Certificate Authority (CA) certificate from mitmproxy, which is identified by the certificate issuer fields containing "CN=mitmproxy" and "O=mitmproxy". Mitmproxy is a tool used for intercepting, inspecting, modifying, and replaying web traffic, often utilized for testing purposes or by attackers for man-in-the-middle (MITM) activities. The rule triggers when a certificate with these issuer details is part of an established TLS connection, indicating the potential presence of a proxy that may be intercepting secure communications.
+  Updated-Date: '2026_12_23'
+'2073005':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: ed7e23a77bdd67d01523dff98a2e4150
+  Ruleset: ETOPEN
+  Summary: This rule detects HTTP requests that contain the user-agent string "pentagi/" in the request header. It is specifically looking for traffic from a potential use of PentAGI Searcher, indicated by this unique identifier in the user-agent field. The rule triggers on HTTP connections that are established and directed to a server. It is geared towards identifying activity associated with PentAGI, which is relevant for penetration testing or security assessments.
+  Updated-Date: '2026_12_23'
+'2073006':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: c2d4f3738b889a902a900def5640b5eb
+  Ruleset: ETOPEN
+  Summary: This rule detects outgoing HTTP requests where the User-Agent header is indicative of the PentAGI Installer, identified by the presence of "pentagi-installer/". PentAGI is associated with advanced operations for penetration testing and security assessment, suggesting the use of this installer in attempts to test or exploit system vulnerabilities. The rule targets established server-bound connections and is set to recognize the user-agent string case-insensitively.
+  Updated-Date: '2026_12_23'
+'2073007':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 6946358c8ac687520ee2abfca1f4a4a8
+  Ruleset: ETOPEN
+  Summary: This rule detects network traffic in which the TLS certificate issuer is identified as "CN=PentAGI CA." The detection occurs during an established connection, specifically targeting the traffic flowing to the client. This rule is associated with activity from PentAGI, which may relate to penetration testing tools. The identification of this issuer is crucial for monitoring potential unauthorized or unexpected network activity linked to PentAGI operations.
+  Updated-Date: '2026_12_23'
+'2073008':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: ab7ab83e358d41aca3b5c65b1bbe4e8f
+  Ruleset: ETOPEN
+  Summary: This rule detects TLS traffic in which the certificate subject contains the string "O=PentAGI", indicating a connection potentially related to the PentAGI project. PentAGI is associated with AI-driven penetration testing tools, and the detection helps identify these tools based on the presence of their distinctive certificate details during transport layer security sessions.
+  Updated-Date: '2026_12_23'
+'2073009':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 00b5be66db8915ab3b79fe1a373ec05e
+  Ruleset: ETOPEN
+  Summary: This rule detects HTTP requests from a client to a server where the User-Agent header contains the string "mozilla/5.0 (compatible exploit)" in a case-insensitive manner and it begins with this exact phrase. The presence of this specific User-Agent string is associated with HexStrike-AI, a framework referenced on GitHub, indicating potential use in penetration testing or exploitation activities. The rule is designed to identify traffic patterns that suggest unauthorized probing or exploitation attempts utilizing the HexStrike-AI tool, which is related to AI-driven security testing.
+  Updated-Date: '2026_12_23'
+'2073010':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 30c1e2018e1b5744f824a4ca261e32ba
+  Ruleset: ETOPEN
+  Summary: This rule detects the presence of the HexStrike-AI tool by identifying HTTP requests that use a specific User-Agent string, "hexstrike-browseragent/". HexStrike-AI is associated with security assessments and penetration testing, and this rule aims to identify network activity stemming from this tool to ensure monitoring and security measures can be applied to potential automated testing action initiated by the tool.
+  Updated-Date: '2026_12_23'
+'2073011':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 4b37c59a8da10e5089ba0b38bf38a465
+  Ruleset: ETOPEN
+  Summary: This rule detects HTTP traffic with a User-Agent header containing "hexstrike-http-framework/", indicating the use of HexStrike-AI, which is associated with an artificial intelligence-powered penetration testing framework known as HexStrike-HTTP-Framework. This detection is relevant for identifying tools potentially used in security assessments or malicious activities that utilize this specific User-Agent string during HTTP communications.
+  Updated-Date: '2026_12_23'
+'2073012':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 196383e270d1e5b13734b3247475b77b
+  Ruleset: ETOPEN
+  Summary: This rule detects HTTP traffic where the User-Agent header contains the string "hexstrike-python-client/". This pattern is associated with the HexStrike-AI tool, specifically referencing activity from the HexStrike-Python-Client, which is indicative of a client that interacts with the HexStrike-AI system. HexStrike-AI is noted as a framework or tool that may be used in AI-driven security testing, possibly linked with penetration testing activities. The rule is triggered when such a User-Agent is observed in established connections to a server, indicating potential scanning or automated interaction attempts using this tool.
+  Updated-Date: '2026_12_23'
+'2073013':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: cb5ca41671527d6af2e725ac9cbf05ce
+  Ruleset: ETOPEN
+  Summary: This rule detects HTTP traffic where the "User-Agent" header contains the text "hexstrike-ai-webhook/", indicating potential use of the HexStrike-AI software. HexStrike-AI is commonly associated with penetration testing activities, and this rule specifically monitors for outbound requests from clients that might be linked to its usage.
+  Updated-Date: '2026_12_23'
+'2073014':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 50c1fc182028c8836fb7d29bf5a9e956
+  Ruleset: ETOPEN
+  Summary: This rule detects an attempted exploit targeting F5 BIG-IP Access Policy Manager (APM) Virtual Desktop Infrastructure (VDI) through a Tcl evaluation injection vulnerability, identified as CVE-2026-145717. It triggers when specific HTTP requests are sent to F5 VDI services, characterized by a particular URI path, "/f5vdi/", and accompanying request headers and content indicative of the exploit attempt. The rule focuses on identifying malicious attempts to manipulate SAML artifacts in the request, aiming to exploit public-facing applications and gain unauthorized administrative access through F5 products.
+  Updated-Date: '2026_12_23'
+'2073015':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: c049b97601cc5be4ca450465999c312a
+  Ruleset: ETOPEN
+  Summary: This rule detects command and control (C2) traffic associated with the Pojun implant, which is a type of malware. It identifies HTTP requests that are part of an established session directed toward a server and specifically looks for URI paths that begin with '/c2/'. The rule further inspects the URI to match a specific pattern using a 32-character hexadecimal string followed by '/register', '/poll', or '/result'. Additionally, it checks for HTTP headers that appear in lowercase and include "x-c2-sign" with a newline character, along with ensuring the HTTP method used is POST.
+  Updated-Date: '2026_12_23'
+'2073016':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: b70085085bfb829a8899782f6c167516
+  Ruleset: ETOPEN
+  Summary: This rule detects HTTP traffic where the User-Agent header starts with "pojun-selfupdate". This User-Agent string is associated with the Pojun project, which is a tool possibly related to self-updating processes, as indicated by the available reference to its GitHub page. The rule applies to traffic flowing to a server while an HTTP connection is established, without case sensitivity, suggesting potential exploration of systems where such a User-Agent might indicate unauthorized or unusual software update activity.
+  Updated-Date: '2026_12_23'
+'2073017':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 320b0bc1e9d1c868ca2192afaa8ca654
+  Ruleset: ETOPEN
+  Summary: This rule detects a DNS query to a domain associated with TryNodeRAT, specifically targeting the domain "picture-cdn.workers.dev". TryNodeRAT is a type of malware classified as a remote access Trojan, which allows unauthorized users to control infected systems remotely. The detection focuses on identifying potential Trojan activity by monitoring specific DNS queries from client endpoints to mitigate the threat posed by this malware.
+  Updated-Date: '2026_12_23'
+'2073018':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: ee740163547757946d9ff10e974d6da2
+  Ruleset: ETOPEN
+  Summary: This rule detects DNS queries targeting a domain associated with the TryNodeRAT malware, specifically "web-server-downloads.workers.dev". TryNodeRAT is a type of remote access trojan that may be used by attackers to gain unauthorized access to and control over an infected system. The rule triggers when a DNS query includes this particular domain name, which suggests a potential attempt to communicate with or download malicious components associated with the TryNodeRAT malware.
+  Updated-Date: '2026_12_23'
+'2073019':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: b2eb236d9a7c4e0dd29678514fd49416
+  Ruleset: ETOPEN
+  Summary: This rule detects DNS queries to the domain ".cdn-store.workers.dev," which is associated with the TryNodeRAT malware. This malware is likely used by attackers to perform malicious activities on infected systems. The rule is designed to identify potentially compromised endpoints within a network by observing suspicious DNS activity linked to this specific domain.
+  Updated-Date: '2026_12_23'
+'2073020':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 04f54a8ffb787153ea028a9929fab0d0
+  Ruleset: ETOPEN
+  Summary: This rule detects a DNS query made to a domain associated with the TryNodeRAT malware, specifically targeting the "downloadsfiles.app" domain. TryNodeRAT is a type of malware that typically involves executing remote access trojan activities, potentially allowing attackers to gain unauthorized control over the target systems. The rule identifies such queries by searching for the specified domain in a case-insensitive manner, indicating potential trojan activity on client endpoints.
+  Updated-Date: '2026_12_23'
+'2073021':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 234987badd4803d5ca5a1e908e5357ef
+  Ruleset: ETOPEN
+  Summary: This rule detects traffic from a client to a server in which the Server Name Indication (SNI) field of a TLS handshake contains the domain ".picture-cdn.workers.dev". This activity is associated with the TryNodeRAT malware, which is a remote access trojan (RAT) designed to give unauthorized access to infected systems. The rule is specifically looking for established connections where this suspicious domain appears, indicating potential trojan activity targeting client endpoints.
+  Updated-Date: '2026_12_23'
+'2073022':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: a6504e3987aeee2afa0f1195f6afc5c8
+  Ruleset: ETOPEN
+  Summary: This rule detects traffic to a known malicious domain associated with the TryNodeRAT malware family. Specifically, it identifies established TLS connections where the Server Name Indication (SNI) ends with the domain ".web-server-downloads.workers.dev." TryNodeRAT is a remote access trojan that can compromise client endpoints, and the rule aims to prevent such activity by alerting security systems when attempted communications with this domain are observed.
+  Updated-Date: '2026_12_23'
+'2073023':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 01ba9a50a26a859314a1265f2b2ace32
+  Ruleset: ETOPEN
+  Summary: This rule detects network traffic associated with the TryNodeRAT malware by identifying connections where the TLS Server Name Indication (SNI) contains the domain ".cdn-store.workers.dev". It targets client endpoint systems and is indicative of potential trojan activity, specifically linked to this malware family.
+  Updated-Date: '2026_12_23'
+'2073024':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 5ac56887492de1175b02c2ade28882c3
+  Ruleset: ETOPEN
+  Summary: This rule detects traffic where the Server Name Indication (SNI) in a TLS handshake includes the domain "downloadsfiles.app." It identifies potential activity associated with the TryNodeRAT malware, a Remote Access Trojan that can remotely control infected systems. The rule is triggered when a client from a monitored internal network connects to an external server matching this domain, indicating possible communication with a malicious server linked to this malware family.
+  Updated-Date: '2026_12_23'
+'2073025':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 5de398b4c03dca28064304a59f2a4bb4
+  Ruleset: ETOPEN
+  Summary: This rule detects a potential check-in from the MeshAgent client, which is associated with adware or potentially unwanted program (PUP) activity. The alert is triggered when there is an established HTTP POST request from an internal network to an external network, where the user agent contains "WindowsPowerShell". The request has a small body size and specific parameters starting with "c=", "&p=", and "&h=". It further validates if the request body begins with "START", "ELEV", or "STAGE". The user parameter "&u=" is noted within a short distance of these elements. This monitoring aims to identify suspicious communications indicative of PUP activity related to the MeshAgent software.
+  Updated-Date: '2026_12_23'
+'2073026':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: dd1c43823050308011357786c1e92275
+  Ruleset: ETOPEN
+  Summary: This rule detects HTTP traffic in which the User-Agent string contains "antifox-selfupdate", associated with the self-update process of the Antifox penetration testing recognition tool. The detection targets outbound HTTP requests and is sensitive to case variations, focusing on the start of the User-Agent string.
+  Updated-Date: '2026_12_23'
+'2073027':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 9ce91040806a055699de94da7414a4e2
+  Ruleset: ETOPEN
+  Summary: This rule detects HTTP response headers associated with the Antifox framework by looking for headers prefixed with "x-antifox-". The detection applies specifically to responses to clients over established HTTP connections, with the header names being converted to lowercase for accurate matching. Antifox is a tool related to AI penetration testing.
+  Updated-Date: '2026_12_23'
+'2073028':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: aed4307bf42a882c600fadd0eac81d50
+  Ruleset: ETOPEN
+  Summary: This rule detects HTTP traffic where the User-Agent header contains "redamon/" at the beginning, indicating a request from the RedAmon scanner. RedAmon is a tool used for network scanning and reconnaissance, potentially employed in penetration testing or unauthorized scanning activities. The detection focuses on identifying established connections where this specific User-Agent string is present, which suggests the operation of the RedAmon tool in the network environment.
+  Updated-Date: '2026_12_23'
+'2073029':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: f47790e8bc01cade4fb92247e9d302cd
+  Ruleset: ETOPEN
+  Summary: This rule detects HTTP traffic that includes a User-Agent header indicating the use of the RedAmon Scanner. Specifically, it looks for the presence of "redam0n/" in the User-Agent string, which suggests an attempt to identify or exploit targets by using this scanning tool. RedAmon is noted for its potential use in reconnaissance activities within network environments.
+  Updated-Date: '2026_12_23'
+'2073030':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 31ab6cfc84eb7bdf2f96626582f49ad2
+  Ruleset: ETOPEN
+  Summary: This rule detects the presence of "x-redamon-" in HTTP response headers from a server to a client. This header is associated with RedAmon, which is indicated as part of internal response headers and may suggest monitoring or other specific activities related to RedAmon software. The rule focuses on identifying these headers to recognize activity potentially linked to RedAmon.
+  Updated-Date: '2026_12_23'
+'2073031':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 8d18da1917ebfd2903a169b5f5287a3f
+  Ruleset: ETOPEN
+  Summary: This rule detects an attempted exploit targeting Webmin by identifying a specific username whitespace injection vulnerability, referenced as CVE-2026-156569. The detection is triggered when a POST request is made to the URI "/pam_login.cgi" on a server with particular characteristics in the request body, including the presence of the string "answer=.", the absence of "cid=," and certain patterns that suggest malicious use of whitespace or encoding techniques. This type of injection may be used to gain unauthorized access to applications that rely on Webmin for administration, thereby highlighting an attempted administrative breach.
+  Updated-Date: '2026_12_23'
+'2073032':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 0947ab00bc5f927f40b98d6e60dcb8ee
+  Ruleset: ETOPEN
+  Summary: This rule detects a DNS query for domains ending with the ".beer" top-level domain (TLD).
+  Updated-Date: '2026_12_23'
+'2073033':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: b3c1c667d84d066f53e0b81fbb12f549
+  Ruleset: ETOPEN
+  Summary: This rule detects traffic with a TLS Server Name Indication (SNI) field containing a domain that ends with ".beer". The alert is triggered when an established connection from an internal network to an external network includes this specific domain pattern in its TLS handshake, suggesting potential misuse or suspicious activity involving ".beer" domains.
+  Updated-Date: '2026_12_23'
+'2073034':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 26271b7c65562e3aff3ad408db3a8e2f
+  Ruleset: ETOPEN
+  Summary: This rule detects attempts to exploit a web server by injecting whitespace into the HTTP Host header. Such an injection can occur through unexpected spaces or encoded sequences within the header, potentially allowing attackers to bypass security controls or manipulate web server behavior. The rule monitors traffic directed toward a server and identifies patterns indicative of header manipulation, which may be used to gain unauthorized access or perform malicious activities.
+  Updated-Date: '2026_12_23'
+'2073035':
+  Created-Date: '2026_12_23'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 56fe0bb5fe3a32ec26f3f526f435a89c
+  Ruleset: ETOPEN
+  Summary: This rule detects an attempted PHP code injection against Drupal's installer process, specifically targeting the "Fail2Install" component. It monitors HTTP traffic for POST requests to the "core/install.php" URI, looking for specific form elements in the request body, such as "form_id=install_configure_form" and "site_name=". The rule uses pattern matching to identify malicious PHP payloads potentially introduced via encoded characters, which indicates an attempt to exploit a known vulnerability in Drupal (CVE-2026-132165). Such attacks can lead to remote code execution on the server, posing a significant security threat.
+  Updated-Date: '2026_12_23'
 '2100110':
   Created-Date: '2024_08_07'
   Custom-Edited: false
