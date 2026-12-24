@@ -544138,10 +544138,10 @@
   Created-Date: '2026_07_21'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: 496bc6877595f93222a1022b3c3f51a6
+  Rule-Body-Hash: 8b45cea90e945e5daced4677d0dda912
   Ruleset: ETOPEN
-  Summary: This rule detects potential remote code execution attempts targeting WordPress through the exploitation of the "wp2shell" vulnerability (CVE-2026-63030 and CVE-2026-60137). It identifies malicious HTTP requests sent to servers by monitoring established connections to the server that include specific patterns in the URI, such as "/wp-json/batch/v1", and request body content containing "/wp/v2/" and "author_exclude". The rule further analyzes these requests for SQL injection techniques or other suspicious command patterns commonly associated with exploiting web applications. This helps administrators identify and block attempts to compromise WordPress installations.
-  Updated-Date: '2026_07_22'
+  Summary: This rule detects attempts to exploit remote code execution vulnerabilities in WordPress core via the wp2shell tool, identified by CVE-2026-63030 and CVE-2026-60137. It monitors HTTP requests directed towards specified network addresses, looking for URIs containing "/wp-json/batch/v1" and request bodies with the pattern "|22|/wp/v2/" and "author_exclude". The rule further applies a regular expression to identify SQL injection patterns within the requests, indicative of an attempt to execute malicious commands on vulnerable WordPress installations. These activities are associated with attacks targeting web applications to gain unauthorized access or execute arbitrary commands on the server.
+  Updated-Date: '2026_12_24'
 '2071234':
   Created-Date: '2026_07_21'
   Custom-Edited: false
@@ -558450,10 +558450,10 @@
   Created-Date: '2026_12_23'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: a6504e3987aeee2afa0f1195f6afc5c8
+  Rule-Body-Hash: 626a2424b5d155591538dc370e2b5eb4
   Ruleset: ETOPEN
-  Summary: This rule detects traffic to a known malicious domain associated with the TryNodeRAT malware family. Specifically, it identifies established TLS connections where the Server Name Indication (SNI) ends with the domain ".web-server-downloads.workers.dev." TryNodeRAT is a remote access trojan that can compromise client endpoints, and the rule aims to prevent such activity by alerting security systems when attempted communications with this domain are observed.
-  Updated-Date: '2026_12_23'
+  Summary: This rule detects TLS traffic associated with the TryNodeRAT malware by identifying the presence of a specific domain, ".web-server-downloads.workers.dev", in the Server Name Indication (SNI) field of TLS connections. The rule signifies communication from a client's internal network towards an external network, indicating potential malicious activity related to the TryNodeRAT malware, which is designed to perform remote access functions on compromised systems.
+  Updated-Date: '2026_12_24'
 '2073023':
   Created-Date: '2026_12_23'
   Custom-Edited: false
@@ -558538,10 +558538,10 @@
   Created-Date: '2026_12_23'
   Custom-Edited: false
   Reviewed: true
-  Rule-Body-Hash: b3c1c667d84d066f53e0b81fbb12f549
+  Rule-Body-Hash: 3aa9653a2cc9ae10a735b47010af027e
   Ruleset: ETOPEN
-  Summary: This rule detects traffic with a TLS Server Name Indication (SNI) field containing a domain that ends with ".beer". The alert is triggered when an established connection from an internal network to an external network includes this specific domain pattern in its TLS handshake, suggesting potential misuse or suspicious activity involving ".beer" domains.
-  Updated-Date: '2026_12_23'
+  Summary: This rule detects the presence of a ".beer" domain in the Server Name Indication (SNI) field of a TLS handshake, which occurs in traffic from an internal network to any external network. The rule triggers on an established connection where the SNI ends with ".beer," indicating a potential information activity worth noting, possibly related to special interest domains.
+  Updated-Date: '2026_12_24'
 '2073034':
   Created-Date: '2026_12_23'
   Custom-Edited: false
@@ -558558,6 +558558,14 @@
   Ruleset: ETOPEN
   Summary: This rule detects an attempted PHP code injection against Drupal's installer process, specifically targeting the "Fail2Install" component. It monitors HTTP traffic for POST requests to the "core/install.php" URI, looking for specific form elements in the request body, such as "form_id=install_configure_form" and "site_name=". The rule uses pattern matching to identify malicious PHP payloads potentially introduced via encoded characters, which indicates an attempt to exploit a known vulnerability in Drupal (CVE-2026-132165). Such attacks can lead to remote code execution on the server, posing a significant security threat.
   Updated-Date: '2026_12_23'
+'2073036':
+  Created-Date: '2026_12_24'
+  Custom-Edited: false
+  Reviewed: true
+  Rule-Body-Hash: 1af5b75f09e351a529e290146384a0f3
+  Ruleset: ETOPEN
+  Summary: This rule detects an attempt to exploit a race condition vulnerability in Grafana's SQL expressions feature, identified as CVE-2026-142621. The exploit involves sending a crafted HTTP POST request to the `/api/ds/query` endpoint with specific SQL keywords such as "with recursive" and "group by" in the request body. This suggests an attack targeting web applications, specifically aiming to exploit public-facing servers running Grafana to gain unauthorized access or manipulate data.
+  Updated-Date: '2026_12_24'
 '2100110':
   Created-Date: '2024_08_07'
   Custom-Edited: false
